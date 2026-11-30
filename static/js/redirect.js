@@ -8,16 +8,26 @@
         : "en";
     const storedLang = localStorage.getItem(PREFERRED_LANG_KEY);
 
-    // Remember explicit locale switches made via the navbar dropdown so the
-    // choice persists across sessions and is never overridden by redirects.
+    // Remember explicit locale switches so the choice persists across sessions
+    // and is never overridden by redirects. Any same-origin link that changes
+    // the URL's locale counts: the navbar dropdown on desktop
+    // (a.dropdown__link) and the locale entries in the mobile sidebar
+    // (a.menu__link) both qualify.
     document.addEventListener("click", (event) => {
-        const link = event.target.closest("a.dropdown__link");
+        const link = event.target.closest("a[href]");
         if (!link) {
             return;
         }
         try {
-            const segment = new URL(link.href).pathname.split("/")[1];
-            localStorage.setItem(PREFERRED_LANG_KEY, SUPPORTED_LOCALES.includes(segment) ? segment : "en");
+            const url = new URL(link.href);
+            if (url.origin !== window.location.origin) {
+                return;
+            }
+            const segment = url.pathname.split("/")[1];
+            const linkLocale = SUPPORTED_LOCALES.includes(segment) ? segment : "en";
+            if (linkLocale !== currentLocale) {
+                localStorage.setItem(PREFERRED_LANG_KEY, linkLocale);
+            }
         } catch {
             // Invalid href - ignore.
         }

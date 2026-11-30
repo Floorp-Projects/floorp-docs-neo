@@ -2,6 +2,12 @@
     const SUPPORTED_LOCALES = ["ja", "ru"];
     const PREFERRED_LANG_KEY = "preferredLang";
 
+    // The dev server (`pnpm start`) only builds the default locale, so
+    // redirecting to /ja or /ru would 404 for local contributors.
+    if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+        return;
+    }
+
     const currentPath = window.location.pathname;
     const currentLocale = SUPPORTED_LOCALES.includes(currentPath.split("/")[1])
         ? currentPath.split("/")[1]

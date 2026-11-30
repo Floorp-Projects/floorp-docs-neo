@@ -2,13 +2,10 @@
     const SUPPORTED_LOCALES = ["ja", "ru"];
     const PREFERRED_LANG_KEY = "preferredLang";
 
-    const localeOfPath = (pathname) => {
-        const segment = pathname.split("/")[1];
-        return SUPPORTED_LOCALES.includes(segment) ? segment : "en";
-    };
-
     const currentPath = window.location.pathname;
-    const currentLocale = localeOfPath(currentPath);
+    const currentLocale = SUPPORTED_LOCALES.includes(currentPath.split("/")[1])
+        ? currentPath.split("/")[1]
+        : "en";
     const storedLang = localStorage.getItem(PREFERRED_LANG_KEY);
 
     // Remember explicit locale switches made via the navbar dropdown so the
@@ -19,21 +16,25 @@
             return;
         }
         try {
-            localStorage.setItem(PREFERRED_LANG_KEY, localeOfPath(new URL(link.href).pathname));
+            const segment = new URL(link.href).pathname.split("/")[1];
+            localStorage.setItem(PREFERRED_LANG_KEY, SUPPORTED_LOCALES.includes(segment) ? segment : "en");
         } catch {
             // Invalid href - ignore.
         }
     });
 
-    const browserLang = navigator.language.slice(0, 2);
-    const target = storedLang || (SUPPORTED_LOCALES.includes(browserLang) ? browserLang : "en");
-
-    if (target === currentLocale) {
+    let target = storedLang;
+    if (!target) {
+        const browserLang = navigator.language.slice(0, 2);
+        target = SUPPORTED_LOCALES.includes(browserLang) ? browserLang : null;
+    }
+    if (!target || target === currentLocale) {
         return;
     }
 
-    const newPath = target === "en"
-        ? currentPath.replace(/^\/(ja|ru)/, "") || "/"
-        : `/${target}${currentPath.replace(/^\/(ja|ru)/, "")}`;
+    // Strip a leading locale prefix and collapse slashes so a crafted path
+    // like "/ja//evil.example" cannot become a protocol-relative URL.
+    const rest = "/" + currentPath.replace(/^\/(ja|ru)/, "").replace(/^\/+/, "");
+    const newPath = target === "en" ? rest : `/${target}${rest}`;
     window.location.replace(newPath + window.location.search + window.location.hash);
 })();

@@ -1,34 +1,39 @@
 (function() {
     const SUPPORTED_LOCALES = ["ja", "ru"];
-    const PREVIOUS_LANG_KEY = "previousLang";
-    const FIRST_REDIRECT_KEY = "isFirstRedirect";
+    const PREFERRED_LANG_KEY = "preferredLang";
+
+    const localeOfPath = (pathname) => {
+        const segment = pathname.split("/")[1];
+        return SUPPORTED_LOCALES.includes(segment) ? segment : "en";
+    };
 
     const currentPath = window.location.pathname;
-    const previousLang = sessionStorage.getItem(PREVIOUS_LANG_KEY);
-    const currentLang = navigator.language.slice(0, 2);
-    const isLangSupported = SUPPORTED_LOCALES.includes(currentLang);
-    const isFirstRedirect = sessionStorage.getItem(FIRST_REDIRECT_KEY) !== "true";
+    const currentLocale = localeOfPath(currentPath);
+    const storedLang = localStorage.getItem(PREFERRED_LANG_KEY);
 
-    // console.log("Current path:", currentPath);
-    // console.log("Current browser language:", currentLang);
-    // console.log("Is current language supported:", isLangSupported);
-    // console.log("Is first redirect:", isFirstRedirect);
+    // Remember explicit locale switches made via the navbar dropdown so the
+    // choice persists across sessions and is never overridden by redirects.
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest("a.dropdown__link");
+        if (!link) {
+            return;
+        }
+        try {
+            localStorage.setItem(PREFERRED_LANG_KEY, localeOfPath(new URL(link.href).pathname));
+        } catch {
+            // Invalid href - ignore.
+        }
+    });
 
-    if (!isLangSupported || !isFirstRedirect) {
-        console.log("No redirection needed.");
+    const browserLang = navigator.language.slice(0, 2);
+    const target = storedLang || (SUPPORTED_LOCALES.includes(browserLang) ? browserLang : "en");
+
+    if (target === currentLocale) {
         return;
     }
 
-    if (previousLang !== currentLang) {
-        sessionStorage.setItem(PREVIOUS_LANG_KEY, currentLang);
-    }
-
-    sessionStorage.setItem(FIRST_REDIRECT_KEY, "true");
-
-    const currentPathLocale = currentPath.split('/')[1];
-    if (!SUPPORTED_LOCALES.includes(currentPathLocale)) {
-        const newUrlPath = `/${currentLang}${currentPath}`;
-        console.log("Redirecting to:", newUrlPath);
-        window.location.replace(newUrlPath);
-    }
+    const newPath = target === "en"
+        ? currentPath.replace(/^\/(ja|ru)/, "") || "/"
+        : `/${target}${currentPath.replace(/^\/(ja|ru)/, "")}`;
+    window.location.replace(newPath + window.location.search + window.location.hash);
 })();

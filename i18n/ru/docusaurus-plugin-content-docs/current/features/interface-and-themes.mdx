@@ -34,37 +34,47 @@ import Favicon from "@img/features/interface-and-themes/use-favicon-color.webp";
 
 #### Доступные дизайны
 
-- Proton
+:::note[Рекомендуемые и устаревшие дизайны]
 
-Оригинальный дизайн Firefox, используемый начиная с Firefox 89.
+Firefox заменил свой язык дизайна **Proton** на **Nova**. Дизайны ниже, построенные на CSS-базе Lepton — Lepton, Photon и Firefox UI Fix — рассчитаны на DOM и CSS эпохи Proton, поэтому зависят от стилей, которые Firefox больше не поставляет.
+
+Они остаются доступными для выбора, но **больше не рекомендуются** и могут быть удалены в будущих версиях. **Proton** — рекомендуемый дизайн и дизайн по умолчанию для новых профилей. **Fluerial** — собственный дизайн Floorp, его это не затрагивает.
+
+Центр Floorp отмечает это сам: у устаревших дизайнов есть значок **Deprecated**, у Proton — значок **Recommended**, а при выборе устаревшего дизайна появляется уведомление с кнопкой **Switch to recommended design**.
+
+:::
+
+- Proton — **Recommended**
+
+Воспроизведение дизайна эпохи Proton в исполнении Floorp — тот облик Firefox, который использовался с Firefox 89 и до его замены на Nova. Это рекомендуемый дизайн и дизайн по умолчанию для новых профилей.
 <img src={Proton} width="225px" height="75px"/>
 
 <hr />
 
-- Lepton
+- Lepton — **Deprecated**
 
-Пользовательский дизайн от [black7375](https://github.com/black7375). Напоминает Microsoft Edge.
+Пользовательский дизайн от [black7375](https://github.com/black7375). Часто говорят, что он напоминает Microsoft Edge.
 <img src={Lepton} width="225px" height="75px"/>
 
 <hr />
 
-- Photon
+- Photon — **Deprecated**
 
-Пользовательский дизайн от [black7375](https://github.com/black7375). Использовался в Firefox 88 и более ранних версиях.
+Пользовательский дизайн от [black7375](https://github.com/black7375). Воспроизводит облик Firefox 88 и более ранних версий.
 <img src={Photon} width="225px" height="75px"/>
 
 <hr />
 
-- Firefox UI Fix
+- Firefox UI Fix — **Deprecated**
 
-Пользовательский дизайн от [black7375](https://github.com/black7375). Это улучшенная версия Firefox Proton.
+Пользовательский дизайн от [black7375](https://github.com/black7375). Это улучшенная версия дизайна эпохи Proton в Firefox.
 <img src={ProtonFix} width="225px" height="75px"/>
 
 <hr />
 
 - Fluerial
 
-Оригинальный дизайн Floorp, вдохновлённый Material Design.
+Оригинальный дизайн Floorp, вдохновлённый Material Design. Поддерживается самим Floorp и не является устаревшим.
 <img src={Fluerial} width="225px" height="75px"/>
 
 <hr />
@@ -80,7 +90,7 @@ import Favicon from "@img/features/interface-and-themes/use-favicon-color.webp";
 Ещё больше сторонних тем можно найти на [Firefox Add-ons](https://addons.mozilla.org/).
 
 :::warning
-Изменять «Настройки расширения интерфейса» и редактировать CSS можно, но мы не можем гарантировать официальную поддержку проблем, вызванных этими изменениями. Делайте это на свой страх и риск.
+Изменять «Дополнительные настройки интерфейса» и редактировать CSS можно, но мы не можем гарантировать официальную поддержку проблем, вызванных этими изменениями. Делайте это на свой страх и риск.
 :::
 
 <Support />

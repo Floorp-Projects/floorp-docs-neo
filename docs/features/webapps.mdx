@@ -13,9 +13,15 @@ import RunningWebApp from "@img/features/webapps/3.webp";
 
 ### What are Web Apps
 
-Web Apps are websites installed as standalone applications. Once installed, a website can be pinned to the taskbar or launched from the Start menu, just like any other native app.
+Web Apps are websites installed as standalone applications. Once installed, a website can be pinned to the taskbar or dock, or launched from the Start menu or Applications folder, just like any other native app.
 
 Because Web Apps still run inside Floorp under the hood, your installed add-ons can influence them as well.
+
+### Supported Platforms
+
+- **Windows** — Web Apps get a Start menu entry and a taskbar presence.
+- **Linux** — Web Apps get their own launcher and their own taskbar identity, so they are not grouped with the browser window.
+- **macOS** — supported through the experimental **macOS App Shim**, which is rolled out progressively through [Floorp Flasco](/docs/features/glossary#floorp-flasco). A macOS Web App keeps the container that was selected when it was installed; changing it afterwards is not supported.
 
 <hr />
 
@@ -23,7 +29,9 @@ Because Web Apps still run inside Floorp under the hood, your installed add-ons 
 
 Support for Web Apps can be enabled from **Floorp Hub > Web Apps** (`about:hub#/features/webapps`).
 
-From this page you can also choose whether a toolbar is shown inside Web App windows, as well as review and uninstall any Web Apps you've already installed.
+From this page you can also choose whether a toolbar is shown inside Web App windows, whether Web Apps keep running after you quit Floorp, and review and uninstall any Web Apps you've already installed.
+
+- **Keep Web Apps running after quitting Floorp** — When enabled, Web App windows are not closed when you quit Floorp; they stay running so they are still there when you come back.
 
 <img src={EnableWebApps} alt="Web Apps settings in Floorp Hub"/>
 

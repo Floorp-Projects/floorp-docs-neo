@@ -20,7 +20,9 @@ Tabs in inactive workspaces remain open in the background, ensuring that your en
 
 :::note
 
-As of version 12.14.2, workspace structures are shared across the same profile, but individual tabs are not shared.
+Within a profile, workspaces and their tabs are shared: every window using that profile sees the same workspaces and the same tabs in each of them. Before version 12.14.2, tabs were kept separate per window.
+
+Workspaces can also be synced to your other devices through Firefox Sync — selected workspaces, the individual tabs inside them, and each workspace's container binding. You choose which workspaces are synced, the sync indicator in the workspace popup shows the current state (running, paused, or failing), and nothing is synced until you opt in on the device.
 
 :::
 
@@ -58,6 +60,10 @@ For more information regarding container tabs, please refer to the [official Moz
 
 Navigate to **Floorp Hub > Workspaces** (`about:hub#/features/workspaces`) to access additional settings.
 
+- **Enable workspace feature**
+
+    The master switch for the whole feature. Turning it off removes the workspace UI — toolbar button, popup, and the sidebar list — without deleting your workspace data.
+
 - **Close workspace popup when selecting a workspace**
 
     Enabled by default. Controls whether the workspace popup panel automatically closes after you select a workspace.
@@ -74,9 +80,13 @@ Navigate to **Floorp Hub > Workspaces** (`about:hub#/features/workspaces`) to ac
 
     Disabled by default. Displays your workspace list directly inside the [Panel Sidebar](/docs/features/panel-sidebar) for rapid switching. Note that some features available in the toolbar popup are not supported in this mode.
 
-- **Reset workspaces**
+- **Workspace Backup**
+
+    Backs up your workspaces and their tabs, the same way the settings on the [Backup](/docs/features/backup) page do: automatic backups at an interval, manual backups on demand, and a snapshot taken before any restore.
+
+- **Initialize workspaces** (Danger Zone)
 
     Resets your workspace data to its default state.\
-    All custom workspaces will be deleted, and all existing tabs will be reassigned to a default new workspace. **This action cannot be undone.**
+    All custom workspaces will be deleted, and all existing tabs will be reassigned to a default new workspace. A confirmation dialog appears before anything is applied. **This action cannot be undone.**
 
 <Support />

@@ -1,89 +1,62 @@
 ---
-title: Floorp Browser Roadmap
+title: Release Status and Roadmap
+description: Current release cadence, supported versions, and what the Floorp team is working on
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-## Development Schedule Overview
-
-```mermaid
-gantt
-    title Floorp Development Schedule
-    dateFormat  YYYY-MM-DD
-    section Floorp 11
-        Support Period          :2025-06-01, 90d
-    section Floorp 12
-        Stable Release Prep     :2025-06-01, 50d
-        Stable Release          :2025-06-30, 30d
-        Support Period          :2025-06-30, 180d
-    section Floorp 13
-        Development Period      :2025-06-20, 130d
-        Beta Testing            :2025-10-01, 60d
-        Stable Release          :2025-12-01, 30d
-```
-
----
-
-# Floorp Browser Roadmap
+import Support from "@Components/Support.js";
 
 :::info
-This roadmap outlines our development plans, which may change based on circumstances.
-For the latest information, please visit our [official website](https://floorp.app) and [official blog](https://blog.floorp.app).
+
+This page describes the current state of Floorp releases. It is not a schedule of dated promises — plans can change based on circumstances. For announcements, see the [official blog](https://blog.floorp.app) and [GitHub Releases](https://github.com/Floorp-Projects/Floorp/releases).
+
 :::
 
-## 2025 Q2
+## Stability First
 
-### Floorp 12 Stable Release
-- Improved stability based on user testing
-- Ongoing bug fixes and performance improvements
-- Stabilization of new features
+With the release of Floorp 12.21.2, the Floorp Projects announced that development and rollout of **new features is paused for the next few months**. Firefox now ships on a two-week cycle, and Floorp carries many of its own features on top of it, so keeping those features in step with every Firefox change is where development effort currently goes.
 
-### Experimental Implementation of Floorp OS (AI Integration)
-- Opt-in AI features using local LLM
-- Desktop application integration
-- More detailed information about the integration will be published on the [Floorp Blog](https://blog.floorp.app)
+During this period we prioritize:
 
-### Addition of New Update Channel "Beta"
-- More stable versions than Daylight channel
-- Enabling gradual feature releases
+- Fixing known bugs and crashes
+- Responding to compatibility issues introduced by Firefox updates
+- Stabilizing existing features such as tabs, workspaces, and the sidebar
+- Strengthening automated tests and regression coverage
+- Exploring ways to safely disable features that are causing problems
 
-## 2025 Q3
+Security updates and necessary bug fixes continue as usual. The full announcement is included in the [Floorp 12.21.2 release notes](https://github.com/Floorp-Projects/Floorp/releases).
 
-### Floorp OS (AI Integration) Beta Release
-- Start of experimental feature rollout
-- Collection of user feedback
-- Gradual feature expansion
+## Release Cadence and Supported Versions
 
-## 2025 Q4
+Floorp 12.x is a Firefox-derived release: each update bundles a current Firefox base and is published as a `12.21.x` style release. Floorp tracks upstream Firefox, so expect a new Floorp release shortly after each Firefox release.
 
-### Floorp 13 Stable Release
-- Quality improvements based on user testing
-- Stabilization of new features
-- Performance optimization
+- The most recent release is **Floorp 12.21.3**, built on Firefox 161. The 12.21 line started on Firefox 159 with 12.21.0.
+- **Only the latest release is supported.** Older versions remain downloadable from [GitHub Releases](https://github.com/Floorp-Projects/Floorp/releases), but no support is provided for them.
+- Version, base Firefox version, and update status are visible in **Floorp Hub** and in `about:support`.
 
-### Floorp OS (AI Integration) Stable Release
-- Official provision in opt-in format
-- Improvements based on user feedback
-- Feature enhancement
+See [Installation Instructions](/docs/installation) for download options, and [Floorp Daylight](/docs/installation#what-is-floorp-daylight) for the difference between release, development, and experimental builds.
 
-## Future Outlook for 2026 and Beyond
+## About Floorp 13
 
-### Sync Feature Enhancement
-- Expansion of synchronizable data types
-- Cross-platform sync optimization
-- Enchanced privacy protection
+There is no Floorp 13 in development. No `13` branch, tag, or release exists, and no date has been set — an earlier version of this page listed one, but that schedule expired without a follow-up and has been withdrawn rather than moved forward.
 
-### DRM Support Implementation
-- Implementation of DRM (Digital Rights Management) support
-- Full support for streaming services
-- Security assurance
+If and when a major version bump is planned, it will be announced through the blog and release notes first, and this page will be updated then.
 
-### Mobile Deployment Preparation
-- Mobile version development planning
-- Platform selection
-- Development roadmap creation
+## Floorp OS (AI Integration)
+
+Floorp OS is an experimental area of the project — an internal research and settings surface in Floorp Hub — and has **not** been shipped as an end-user product. There is no beta or stable release date for it.
+
+## Long-Term Topics
+
+These are areas the project has an interest in, without a committed timeline:
+
+- **Sync** — expanding what can be synchronized between devices. Workspace and tab sync between Floorp installations is already available; see [Workspaces](/docs/features/workspaces).
+- **Mobile** — an iOS app is in public beta on TestFlight; see [Floorp Mobile](/docs/issue-tracker/mobile).
+- **DRM** — DRM-protected playback is not supported; see [DRM Content](/docs/issue-tracker/drm) for the current state and limits.
 
 :::info
+
 Please share your opinions and requests via [GitHub Issues](https://github.com/Floorp-Projects/Floorp/issues).
+
 :::
+
+<Support />

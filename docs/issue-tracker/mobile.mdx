@@ -4,13 +4,33 @@ title: Floorp Mobile
 import Support from "@Components/Support.js";
 
 :::note
-Floorp for iOS is currently in development. No release date yet.
+Floorp for iOS is in **public beta** on TestFlight for iPhone and iPad. There is no App Store release yet, and a release date has not been announced.
 :::
 
 ### iOS
-Floorp for iOS is being built on top of [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios). Source: [Floorp-Projects/floorp-ios](https://github.com/Floorp-Projects/floorp-ios).
+
+Floorp for iOS is built on top of [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios) as a separate mobile codebase, not as a port of the desktop version. Source: [Floorp-Projects/floorp-ios](https://github.com/Floorp-Projects/floorp-ios).
+
+The beta covers the basics — tabs, private browsing, bookmarks, history, and downloads — along with early versions of the sidebar, Floorp Notes, and Web Panels. Workspace synchronization with the desktop version, support for selected Manifest V3 extensions, and setting Floorp as the default browser are planned but not part of the current beta.
+
+#### Joining the beta
+
+1. Install **TestFlight** from the App Store on your iPhone or iPad.
+2. Open the public invite link and follow the instructions to join. The link, and the current state of the beta, are in the [announcement post](https://blog.floorp.app/en/notice/260828-floorp-ios-testflight/).
+3. Install Floorp from TestFlight and start using it.
+
+:::warning
+
+The beta is a test build. It may crash or fail to launch, data loss is possible, and TestFlight builds expire — update through TestFlight when a new build is available. Keep a separate copy of important bookmarks and other data, and avoid making it your only browser until it has proven stable for you.
+
+The number of testers is limited, so joining may fail if the beta is full or while a new build is being prepared.
+
+:::
+
+Bugs can be reported with **Send Beta Feedback** in TestFlight or through the GitHub issue tracker of the iOS repository.
 
 ### Android
+
 No Android version is planned at this time. Our resources are limited, and every additional platform multiplies maintenance costs.
 
 <Support />

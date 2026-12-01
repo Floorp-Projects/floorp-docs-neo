@@ -74,6 +74,16 @@ const config = {
       }
     }
   },
+
+  // Redirect visitors to their browser's locale (ja/ru) on first visit per
+  // session. Loaded synchronously so the redirect happens before render.
+  scripts: [
+    {
+      src: '/js/redirect.js',
+      async: false,
+    },
+  ],
+
   presets: [
     [
       'classic',

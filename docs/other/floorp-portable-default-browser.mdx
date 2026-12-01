@@ -5,15 +5,62 @@ title: Floorp Portable as a Default Browser
 import Support from "@Components/Support.js"
 
 :::note
-The documents and scripts are posted with the permission of @mimiru.
+
+The original script was written by @mimiru and is published with permission. It has since been revised for Floorp Portable v2 and Floorp 12.x, which use a different folder layout than the v1 package it was written for.
+
 :::
 
-**While Windows doesn't natively support setting Floorp Portable as the default browser, a workaround exists using a .bat script.**
+**Windows has no built-in way to make Floorp Portable the default browser, but a `.bat` script can register it as a browser candidate.**
 
-This method involves creating a Batch file (.bat) containing the necessary information to register Floorp Portable as the default web browser handler.
+[Download the .bat](https://gist.github.com/regularentropy/8a61e32d444e7016ed1839f73981fd8d)
 
-After downloading the Batch file, place it in the same directory where floorp.exe is located (the Floorp portable directory) and execute it.
+## Using it
 
-[Download .bat](https://gist.github.com/regularentropy/8a61e32d444e7016ed1839f73981fd8d)
+:::caution
+
+Do not run the script where the browser puts it. If you download it to `Downloads` and double-click it there, it cannot find Floorp and stops with `[ERROR] floorp.exe not found next to this script or in .\app\`. Move it into the Floorp Portable folder first, then run it from there.
+
+:::
+
+1. Download the `.bat` from the link above.
+2. Move it into the extracted Floorp Portable folder — either the top level, next to `floorp-portable.exe`, or the `app` folder. Both work, since the script searches both.
+3. Run it from there. If Windows shows a SmartScreen or "unknown publisher" prompt, that is expected for an unsigned script; review it first if you like — it is a few hundred lines of `reg add` and `reg query`.
+4. Open **Settings > Apps > Default apps > Web browser** and pick **Floorp Portable**.
+
+| Option | Effect |
+| --- | --- |
+| *(none)* | Register, then offer to open the Default apps page |
+| `/quiet` | Register without the prompt |
+| `/no-pdf` | Do not claim `.pdf` or create the PDF program ID |
+| `/status` | Show what is registered, whether it points at this copy, and which app currently owns `http`, `https`, and `.html` |
+| `/remove` | Delete every registration the script created |
+| `/help` | Print the usage text |
+
+:::note[Windows 11]
+
+The web-browser picker on Windows 11 sets `http` and `https` only. HTML files, PDFs, and the rest have to be set per extension — either individually, or from **Set defaults by app** and then the Floorp Portable entry.
+
+:::
+
+## What the script does
+
+It writes to `HKCU` only — the current user's registry. No administrator rights, and no system files.
+
+- Registers Floorp Portable as a **browser candidate** so it appears in **Settings > Apps > Default apps**.
+- Creates the program IDs Windows needs for `http`, `https`, and `mailto`, for HTML-family files (`.htm`, `.html`, `.shtml`, `.xht`, `.xhtml`, `.svg`, `.webp`, `.avif`), and — unless you skip it — for `.pdf`.
+- Launches the copy it found with `--profile "<portable profile>"`, so registered links open in the portable profile rather than the profile in your Windows user folder.
+
+## What it accounts for in Portable v2
+
+If you used the older script with a v1 package, this is where it differs:
+
+- `floorp.exe` lives in the package's `app` folder, not next to the launcher, so the script locates it instead of assuming it sits beside itself.
+- The profile lives under `data\profile\` inside the package and must be passed as `--profile`. Without it, Windows would hand the link to the non-portable profile.
+- `-osint` is **not** used. The installed build accepts `exe -osint -url <url>`, but the portable stub exits with code 127 and never delivers the URL; plain `-url "%1"` works.
+- Leftovers from the older script are cleaned out: the `FloorpPHTML`, `FloorpPPDF`, and `FloorpPURL` program IDs, and the stray `Floorp` client entry.
+
+## If you move the package
+
+The registration stores an absolute path, so a moved or renamed folder no longer resolves. Run `/status` to see whether the registered command still matches the copy you are running, and run the script again from the new location to update it. To start over, run `/remove` first.
 
 <Support />

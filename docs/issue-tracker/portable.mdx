@@ -1,28 +1,53 @@
 ---
-title: Portable version as the Default Browser
-description: Issue Tracker for Floorp Portable Edition
+title: Portable Version
+description: Floorp Portable v2, the discontinued v1, migrating between them, and setting the portable build as the default browser
 ---
 
 import Support from "@Components/Support.js"
 
-:::caution
-Floorp Portable Version cannot Be Set as the Default Browser in Windows.
+:::note
+
+Floorp Portable is **Windows only**. There is no Linux or macOS portable package.
+
 :::
 
-The portable version of Floorp is intentionally designed not to be set as the default browser.
+## Which package is current?
 
-### Why cannot It Be Set as Default?
-In Windows, browsers are typically registered through an installer, allowing them to be set as the default browser. Since the portable version of Floorp does not include an installer, it lacks the necessary registration to be selected as the default browser.
+Two portable packages exist under the Floorp name, and only one of them is maintained.
 
-### Alternative Solutions
-While we do not endorse this feature, you can use third-party software that registers portable versions of software as the default. Use such software at your own risk.
+### Floorp Portable v2 (current)
 
-Additionally, there is a [workaround](/docs/other/floorp-portable-default-browser/) using .bat script.
+Built on the [Portapps](https://portapps.io/) framework. It is the version offered on the [download page](https://floorp.app/download).
 
-Please refer to the related issue for more details.
+- Distributed as a **7-zip archive** — extract it wherever you want, including a USB drive.
+- Start it with `floorp-portable.exe` from the extracted folder. `floorp.exe` itself sits in the `app` folder inside the package, not at the top level.
+- All of your data stays inside the extracted folder, in a single profile at `data\profile\default`. The package makes **no registry changes and no system-wide settings**, so moving or deleting the folder leaves nothing behind.
+- **Updates are automatic** — there is nothing to download by hand.
 
-### Related Issues
+### Floorp Portable v1 (end of support)
 
-- Issue [#967](https://github.com/Floorp-Projects/Floorp/issues/967): Can't set as default browser in Portable version
+v1 has no maintainers left. Its downloads and updates were discontinued and the repository is archived, so what is still online is frozen at its last build.
+
+Use v2 instead. The [end-of-support notice](https://blog.floorp.app/en/notice/end-of-support-portable-v1) has the full write-up.
+
+#### Migrating a v1 profile to v2
+
+1. Download v2 and extract it wherever you want it to live.
+2. Start it once with the launcher, then close Floorp. This creates the profile folder inside the extracted package.
+3. In your old v1 folder, open `Profiles` and find your profile directory inside it.
+4. Copy the **contents** of that directory into `data\profile\default` in the extracted v2 package (replace what is there).
+5. Start v2 again — your bookmarks, history, settings, and add-ons from v1 are now in use.
+
+## Setting the portable version as the default browser
+
+Out of the box, the portable version **cannot** be set as the default browser. Windows registers browsers through the installer, and a portable package has no installer, so nothing points Windows at the handler it should use. See issue [#967](https://github.com/Floorp-Projects/Floorp/issues/967).
+
+There is a workaround: a `.bat` script that registers the portable copy as a browser candidate for the current user only, with every path quoted and the portable profile passed explicitly. See [Floorp Portable as a Default Browser](/docs/other/floorp-portable-default-browser) for what the script does and how to run it.
+
+:::caution
+
+That script is the one exception to "no registry changes" — it writes to the current user's registry by design. Everything else about the portable package still holds: no administrator rights, no system files, and `/remove` undoes the registration.
+
+:::
 
 <Support />

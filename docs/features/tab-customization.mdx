@@ -103,23 +103,42 @@ Configure additional preferences such as pinned tab behavior, double-click actio
 
     Available on Windows only. When enabled, individual tabs are displayed in the taskbar.
 
-### Tab Sleep Exception
+### Private Containers
 
-Firefox includes a native feature that automatically unloads tabs from memory when system RAM runs low to prevent browser crashes.\
-Floorp allows you to specify certain websites to be excluded from this automatic unloading behavior.
+Floorp ships a container of its own, explained in the [Glossary](/docs/features/glossary): a place to browse where the cookies, cache, and history trail are thrown away when you are done, without opening a whole private window.
 
-You can enter exception patterns using the following formats:
+Two context menu items drive it:
 
-- **`floorp.app`**
+- **Reopen in Private Container** — right-click a tab.
 
-    Excludes all URLs containing `floorp.app` from being automatically unloaded.
+    The tab is opened again inside the Private Container and the original is closed. The address, pinned state, position in the tab strip, and mute state carry over. Right-clicking with several tabs selected moves all of them at once.
 
-- **`*.floorp.app`**
+    Run it on a tab that already lives in the Private Container and it does the reverse: the tab is reopened as a normal tab, outside the container.
 
-    Excludes subdomains of `floorp.app` (such as `docs.floorp.app` or `blog.floorp.app`) from being unloaded. Note that the main domain `floorp.app` itself is not excluded by this specific pattern.
+- **Open in Private Container** — right-click a link.
 
-- **`https://docs.floorp.app/*`**
+    Opens the link in a new Private Container tab, leaving the page you are on alone. It sits next to Firefox's own "Open Link" entries, and appears under the same conditions.
 
-    Excludes all pages residing within `docs.floorp.app` from being automatically unloaded.
+Tabs in the Private Container do not add to your browsing history, and the container's data is wiped as soon as its last tab is closed — and again on every browser start. The container itself is created automatically: it is called "Private Container", has a purple icon, and shows up in the container list alongside the ones you made yourself. Delete it and it comes back on the next start.
+
+There is no setting for any of it — no Floorp Hub page, no toggle, no preference. The feature is always on, and the two context menu entries are its whole interface.
+
+:::note
+
+The Command Palette's "Reopen in Container" command lists your ordinary containers but not the Private Container, so the tab context menu is the way to use it.
+
+:::
+
+### Tab Unloading Exceptions
+
+Firefox keeps track of which tabs are safe to unload when the browser runs low on memory, and Floorp lets you protect specific sites from being unloaded — both by Floorp's own [Tab Auto Unload](/docs/features/performance) and by Firefox's built-in low-memory unloading.
+
+That exclusion list lives on the Performance page now: **Floorp Hub > Performance** (`about:hub#/features/performance`), in the "URLs excluded from unloading" field of the Tab Auto Unload card. There you can enter a domain (`floorp.app` covers its subdomains too) or a URL with `*` wildcards.
+
+:::note
+
+This list was previously called "Tab Sleep Exception" and lived here. If it was enabled, its entries were moved to the new list automatically, once, and keep their original matching behavior.
+
+:::
 
 <Support />

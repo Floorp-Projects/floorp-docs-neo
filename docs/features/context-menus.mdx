@@ -1,0 +1,188 @@
+---
+title: Context Menus
+description: Learn how to reorder and hide items in the browser context menus in Floorp
+---
+
+import Support from "@Components/Support.js";
+
+### Menus That Fit How You Work
+
+Context menus are everywhere: right-click a tab, a link, a bookmark, the toolbar, and a list of actions appears. Floorp lets you rearrange and trim those lists, per menu and per context, without touching how the browser itself behaves.
+
+The settings live in **Floorp Hub > Context Menus** (`about:hub#/features/context-menu`).
+
+:::note
+
+Only menus that the browser itself draws are customizable. Menus supplied by a website (for example the right-click menu inside a web app or an online editor) are not changed.
+
+:::
+
+### Availability
+
+Context Menu customization is rolled out through Floorp Flasco. If opening the Context Menus page sends you back to the Floorp Hub home, the experiment is not active on your profile yet — see the "Participating in Flasco Experiments" section of [Floorp Start and Floorp Hub](/docs/features/start-and-hub) to enable it.
+
+Your saved layouts are kept even while the experiment is inactive, and they come back unchanged when it is enabled again.
+
+### Enabling the Custom Layout
+
+The first card, **General**, holds two controls.
+
+- **Use customized context menus**
+
+    Applies the layouts you configure to the supported browser menus. Turned on by default; while no layout is configured, the menus look exactly like stock Firefox.
+
+    Turn it off to go back to the browser's own menus for a while. Nothing is deleted, so you can turn it back on later.
+
+- **Reset all context menus**
+
+    Removes every saved order, every visibility change, and every independent-profile override in one go. This asks for confirmation ("Reset everything") first.
+
+:::tip
+
+There is no Save button. Every change is written as you make it, and the next time you open that menu the new layout is already in effect — no restart required.
+
+:::
+
+### Choosing What to Edit
+
+The **Menu and context** card decides which list the editor below is showing.
+
+- **Browser menu**
+
+    Which menu you are editing. As of this writing, Floorp reports the following menus:
+
+    - Web page (the right-click menu inside a page)
+    - Tabs
+    - Toolbar
+    - Bookmarks and history
+    - Back and forward history
+    - New tab button
+    - Downloads panel
+    - Split view
+    - Web panels
+    - Workspaces
+    - Library columns and Library downloads (in the Library window)
+
+    The list is whatever the running browser reports, so it can grow or shrink between versions. **Refresh list** re-reads it.
+
+- **Context profile**
+
+    The same browser menu can appear in different situations, and you may want different layouts for each. The Web page menu, for example, offers these profiles:
+
+    - Page, Link, Image, Linked image, Audio or video, Selection, Editable text, Frame, PDF
+
+    The Bookmarks and history menu offers Browser window, Library, Bookmarks sidebar, and History sidebar. Menus with a single situation (Tabs, Toolbar, ...) show one profile.
+
+- **Use an independent layout for this context**
+
+    Off (the default), the selected context follows the shared layout of that browser menu.
+
+    On, whatever you change below applies only to this profile. This is how you rearrange the Link menu separately from the Page menu, or edit the bookmark sidebar without touching the Library window.
+
+Advancing the switch does not throw away what you already arranged for the other mode, so you can flip back and forth while deciding.
+
+- **Reset profile**
+
+    Clears the order and visibility changes for the currently selected profile, nothing else.
+
+### Reordering and Hiding Items
+
+The **Menu items** card is the editor itself. If the chosen menu has submenus or grouped items inside it, a **Menu level** selector picks which level you are editing — the menu itself, or one of its inner sections.
+
+Each row shows the item's name and where it came from: **Firefox**, **Floorp**, or **Extension**. Items added by extensions, and a few browser items whose place is fixed by Firefox, can be listed but not edited.
+
+- **Reordering**
+
+    Three ways, all equivalent:
+
+    - Drag an item up or down in **Current context** view.
+    - Use the **Move up** / **Move down** arrow buttons on the row.
+    - Use **Move to…** and pick a destination, choosing to place the item before a specific row or at the end.
+
+    Dragging is disabled in **All items** view, where arrows and **Move to…** do the same job (see below).
+
+- **Hiding**
+
+    The switch on each row shows or hides that item. Hiding is a Floorp-side overlay; the browser's own item is left untouched, so the change is reversible and per context.
+
+    Some rows show **Visibility fixed** instead of a switch — those items cannot be hidden in that context.
+
+- **Separators**
+
+    Separator lines are not something you place or delete. Floorp hides separators that would otherwise be left dangling at the top or bottom of a menu, or doubled up after an item is hidden, so trimming items does not leave stray lines. Separator rows are therefore marked **Visibility automatic**.
+
+- **Submenus**
+
+    A row that opens its own submenu (for example a group of navigation buttons, or a "Move Tab" submenu) has an **Edit submenu** button that switches the editor to that submenu's contents. Work through it exactly like a top-level menu.
+
+- **Search**
+
+    The search field at the bottom of the card filters the list by item name, which is usually faster than scrolling through a long browser menu.
+
+### Current Context vs. All Items
+
+Two items can carry a badge, and one switch changes the length of the list you see.
+
+- **Conditional in Firefox** — Firefox hid this item in the most recently observed right-click. It still appears under **All items** so you can order other entries around it.
+
+- **Order fixed** — the item keeps its native position. It cannot be moved, and it cannot be used as a destination for another row.
+
+- **Items shown** — **Current context** lists only the items that were actually available the last time you right-clicked that menu in the browser; this is the view where drag-and-drop works. **All items** lists everything known, including items conditional in Firefox, which lets you place a row precisely between two entries that are not currently visible; use the arrows or **Move to…** here.
+
+:::tip
+
+If **Current context** is empty, no right-click has been observed in that menu yet. Open that menu once in the browser, come back, and there will be something to edit.
+
+:::
+
+### When the Item List Is Missing
+
+The editor is built from a catalog of menu items that the browser reports, so a few messages can appear instead of the list.
+
+- **Menu items are not available yet** / no editable contexts — the browser had not reported this menu. Open a supported context menu once, then press **Retry**.
+
+- **The context-menu list could not be refreshed** — the previous list is still usable; only the refresh failed.
+
+- **Reading available browser menus…** — the catalog is still loading.
+
+Labels come from your current UI language, so a reordered menu still reads correctly after you switch languages; the rows may simply be listed under their new names.
+
+### Recovering from a Bad Saved Layout
+
+Your layout is stored as a single value in `floorp.contextMenu.config` (the on/off switch is `floorp.contextMenu.enabled`). Two kinds of damage produce a message and disable editing, on purpose, rather than letting the settings page overwrite something it does not understand.
+
+- **The saved configuration is damaged** — editing is disabled, but **Reset everything** is still offered and safely replaces it with a clean configuration. Turning the feature off also brings back the normal menus immediately.
+
+- **The configuration was created by a newer Floorp version** — editing and reset are both disabled so a downgrade cannot destroy a newer layout. Upgrade to that version again to edit it, or clear `floorp.contextMenu.config` in `about:config` if you truly want to start over.
+
+- **These settings changed in another Hub window** — the latest saved layout was reloaded; repeat your last change.
+
+:::warning
+
+Clearing `floorp.contextMenu.config` in `about:config` discards every layout you have built. Use **Reset all context menus** in the Hub instead when you only want a fresh start.
+
+:::
+
+### External Browser
+
+Floorp also adds its own entries to two context menus, so a page can be handed off to a different browser without copying the URL by hand.
+
+- **Open Tab in External Browser** — in the tab context menu.
+- **Open Link in External Browser** — in the page context menu, and only when the pointer is actually over a link (it follows the availability of Firefox's own "Open Link" item).
+
+Both open a submenu listing:
+
+- **System Default Browser** — whatever your OS is set to use.
+- One entry per detected browser: Google Chrome, Microsoft Edge, Safari (macOS), Brave, Vivaldi, Opera, Mozilla Firefox, Arc, and Zen Browser, limited to the ones actually installed and to those supported on your platform. Floorp itself is never listed.
+
+If nothing is detected, the submenu says "No external browsers detected"; if the tab has no usable URL (an empty or new tab), it says "No valid URL to open".
+
+:::note
+
+The handoff passes the URL and nothing else. Cookies, logins, and the tab's session are not transferred — the other browser opens the page as a fresh visit.
+
+:::
+
+There is no toggle for this feature and no separate settings page: it is always on. Because these entries are registered as Floorp menu items, they can be reordered or hidden like any other row on the [Context Menus](#choosing-what-to-edit) page.
+
+<Support />

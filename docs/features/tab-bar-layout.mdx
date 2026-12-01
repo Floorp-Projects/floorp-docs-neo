@@ -83,8 +83,34 @@ Custom CSS modifications might conflict with these settings.
 
 ### Using Tab Stacks
 
-When enabled, tab groups and the tabs within them are displayed in separate columns.
+Tab Stacks re-present Firefox's own tab groups: instead of a strip of labelled group tabs, the group becomes a chip in the tab bar, and the tabs of the group you are currently in appear in a second row underneath that chip.
 
 <img src={TabStacks} width="100%" alt="Using Tab Stacks"/>
+
+- **Enabling it**
+
+    Turn on **Tab Stacks** under **Floorp Hub > Tab & Appearance** (`about:hub#/features/design`). A restart is required for the change to take full effect.
+
+- **Which group appears**
+
+    The second row always mirrors the group of the *currently selected* tab. Tabs outside any group show no second row. Groups themselves are created, renamed, and removed the normal Firefox way; Tab Stacks only changes how they are drawn.
+
+- **Chips**
+
+    Clicking a chip switches to that group and returns you to the tab you last used in it.
+
+- **Dragging**
+
+    A drag started on a tab in the second row moves just that one tab — out of the stack, into another stack, or off to another window — and clears the normal multi-tab selection. Drags started on the regular tab strip keep Firefox's usual multi-selection behavior.
+
+- **Split view**
+
+    Tabs that share a split view inside a group stay together when the group is displayed.
+
+:::note
+
+Tab Stacks are unavailable while the tab bar is vertical. The setting is kept, and applies again as soon as you return to horizontal tabs.
+
+:::
 
 <Support />

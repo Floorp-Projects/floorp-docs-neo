@@ -87,4 +87,58 @@ You can also disable Floorp Start directly by clicking the settings gear icon lo
 
     When enabled, the bookmark bar remains hidden and will only appear when you hover your mouse cursor over the main toolbar. Note that the bookmark bar must be set to visible for this feature to work.
 
+### UI Extension Settings (Experimental)
+
+A separate page, reached from the **UI Extension Settings** card on the design page — "Apply optional UI tweaks on top of the currently selected design" — through its **Open UI extension settings** button, or at `about:hub#/features/design/chrome-extras` directly.
+
+:::warning
+
+The page opens with its own warning for a reason: these settings are experimental and not officially supported. They are small patches layered on top of whichever design you have chosen, so a tweak can look broken after a design change or a browser update.
+
+:::
+
+Around thirty switches, grouped by what they touch:
+
+- **Auto-hide** — tabs, toolbar, sidebar, the back and forward buttons, and the buttons on the address bar hide themselves until you need them.
+
+- **Hide** — tab icons, tab close buttons, audio indicators, camera/microphone/screen-sharing indicators, tab note icons, attention indicators, the tab bar, the toolbar, sidebar headers, address bar icons, bookmark bar icons, bookmark bar labels, and disabled context menu items.
+
+- **Icon** — whether menu items are drawn with icons.
+
+- **Centered** — center the labels in tabs, the text in the address bar, and the items in the bookmarks bar.
+
+- **URL View** — move the address bar icons to the left, show a "Go" button while typing, and always show page actions.
+
+- **Tab Bar** — put the tab bar in the title bar, or combine the tab bar and toolbar into a single line.
+
+- **Sidebar** — let the sidebar float over page content instead of shrinking it.
+
+Several of these overlap with settings described elsewhere, and picking one of each pair is usually the better idea:
+
+- The auto-hide switches turn [Zen Mode's](/docs/features/hide-screen-display) hover-reveal behavior into a permanent setting, applied to whichever pieces you pick instead of the whole chrome.
+- **Hide Tab Bar**, **Hide Toolbar**, and the Tab Bar group overlap the position options in [Tab Bar Layout](/docs/features/tab-bar-layout).
+
+:::caution
+
+Hiding the camera, microphone, and screen-sharing indicators on tabs does not stop anything from being shared — it only stops the tab from telling you. The address bar still shows the indicator, so check there before assuming a site is not recording.
+
+:::
+
+### Status Bar
+
+A thin toolbar docked to the bottom edge of the window, hidden until you ask for it. It has no page in Floorp Hub; the switch lives in a context menu.
+
+#### Turning It On
+
+Right-click any toolbar and click **Status Bar** in the menu. The bar appears at the bottom of the window immediately, and the choice is remembered from then on.
+
+Being an ordinary Floorp menu item, it can also be reordered — or hidden — through [Context Menus](/docs/features/context-menus). Hiding it removes the only switch, so turning the bar back off then means clearing `noraneko.statusbar.enable` in `about:config`.
+
+#### What It Shows
+
+- **The address of a link, while you hover it.** Firefox normally paints this preview in the bottom-left corner of the window as an overlay; with the Status Bar enabled it is moved into the bar instead, so nothing floats over the page.
+- **Whichever toolbar buttons you put there.** The bar is a real, customizable toolbar, and arrives with the Screenshot and Fullscreen buttons placed in it. Right-click it and choose **Customize Toolbar** to move buttons in or out, the same way you would with the navigation bar.
+
+Zen Mode retracts it together with the rest of the chrome, and it slides back in when the pointer reaches the bottom edge of the window; the "Hide Interface" toggle, by contrast, leaves it visible (see [Hide Screen Display](/docs/features/hide-screen-display)).
+
 <Support />

@@ -77,6 +77,59 @@ The Command Palette offers a wide variety of functions. Here, we'll introduce so
 
   Open Floorp Hub, open in Split View, switch workspaces, copy URLs in Markdown format, and more.
 
+### @-Prefix Shortcuts
+
+The Command Palette has a second level of entry: type `@` and the palette switches from searching everything to running shortcuts. Whatever you type after the `@` is matched as a prefix, and preset or self-made shortcuts are pinned to the top of the list.
+
+Shortcuts come in two kinds: four built-in ones with reserved prefixes, and as many of your own as you care to define.
+
+#### Built-in Shortcuts
+
+| Prefix | Runs |
+| --- | --- |
+| `@s` | Search the web |
+| `@t` | Search open tabs |
+| `@b` | Search bookmarks |
+| `@h` | Search history |
+
+These four prefixes are reserved. They always exist, they cannot be edited or removed, and they cannot be reused for a shortcut of your own; in the settings page they are listed above your own shortcuts with a **Reserved** badge.
+
+They are also modes rather than mere commands. `@t`, `@b`, and `@h` deliberately ignore the [Dynamic Search](#configuring-the-command-palette) suggestions you may have turned off: even with "Show open tabs" or "Show history" disabled, `@t` and `@h` still search those sources, because typing the prefix is an explicit request. `@t` goes further and lists every open tab without the per-category result limit, so it works like a dedicated tab switcher.
+
+#### Your Own Shortcuts
+
+You can bind a prefix to any command the palette offers, so that a frequently used action becomes a few keystrokes. Open **Floorp Hub > Command Palette** (`about:hub#/features/command-palette`) and scroll to the **Shortcuts** card.
+
+- **Prefix**
+
+  The word you will type after `@`. It must be a single token — no spaces or other whitespace, and no `@` inside, since `@` is the character that introduces it. Prefixes are matched exactly as typed, so `@gh` and `@GH` are different shortcuts.
+
+- **Command**
+
+  Pick the command to run from a grouped list of everything the palette can execute. If the list is empty, the browser has not finished loading its command catalog: restart Floorp and the commands appear.
+
+- **Add**
+
+  Saves the pair. A prefix that is empty, contains whitespace, is already taken, or collides with a reserved prefix is rejected with a message that says which of those it is. Duplicate prefixes are not allowed even when the two entries point at different commands.
+
+To remove one, use the **Remove** button next to it. There is no Save button; changes are written as you make them.
+
+#### Typing a Shortcut
+
+The palette matches what you type after `@` in stages:
+
+- **`@` alone** lists every shortcut you have defined.
+- **`@gh`** narrows the list: an exact prefix match first, then prefixes that start with what you typed, then prefixes that merely contain it.
+- **`@gh argument`** — once you type a space, the prefix is no longer being narrowed but committed to. Only an exact match counts from here, and the rest of the line is handed to that command as its input. This is what makes `@s how tall is mount fuji` search the web for the phrase instead of narrowing a list.
+
+A shortcut only accepts arguments this way if its command takes input. The four built-ins all do; a command that needs no input simply runs.
+
+:::tip
+
+Anything that does not start with `@` is searched normally, so `@` is never needed unless you want a shortcut. A prefix you never use costs nothing.
+
+:::
+
 ### Configuring the Command Palette
 
 - **Category Priority**

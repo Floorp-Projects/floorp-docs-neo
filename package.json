@@ -25,7 +25,7 @@
     "docusaurus-plugin-module-alias": "^0.0.2",
     "lunr": "^2.3.9",
     "lunr-languages": "^1.24.0",
-    "path-to-regexp": "^9.0.0",
+    "path-to-regexp": "^9.0.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -51,5 +51,5 @@
   "engines": {
     "node": ">=20.0"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }

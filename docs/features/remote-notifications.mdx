@@ -1,0 +1,28 @@
+---
+title: Remote Notifications
+description: Learn about Floorp's occasional in-browser notices
+---
+
+import Support from "@Components/Support.js";
+
+### Occasional Notices from Floorp
+
+Floorp can show important product notices in an infobar at the top of the browser window. These are not website push notifications or operating-system notifications; they are part of Floorp and can point you to a setting or article that needs attention.
+
+For example, during the transition to Firefox Nova, Floorp may show a one-time notice to users of Lepton-family designs or related custom themes. Its **Open settings** button opens the [design settings](/docs/features/interface-and-themes).
+
+### How They Are Delivered
+
+Shortly after startup, and then about every 6 hours, Floorp checks a small notification feed at `https://updates.floorp.app/notifications/v1/notifications.json`. The feed is validated and cached inside your profile, so a notice can still be shown if a later check cannot reach the service.
+
+Targeting rules in the feed — such as app version, operating system, locale, design, or preferences — are evaluated locally in the browser. The feed URL does not contain your browsing history, settings, or profile contents.
+
+Notices can have their own frequency limits. Depending on the notice, dismissing it or using one of its buttons may prevent that revision from appearing again.
+
+### Turning Them Off
+
+There is currently no Floorp Hub switch for remote notifications. To disable them completely, open `about:config` and set `floorp.notifications.enabled` to `false`. Advanced users can also set the `FLOORP_DISABLE_REMOTE_NOTIFICATIONS` environment variable before launching Floorp.
+
+Disabling the feature stops future checks. Notices that are already open can still be dismissed normally.
+
+<Support />

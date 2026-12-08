@@ -34,37 +34,53 @@ Floorp Hub > タブと外観 の他のセクションについては、以下の
 
 #### 利用可能なデザイン
 
-- Proton
+:::note[推奨および非推奨のデザイン]
 
-Firefox オリジナルのデザイン。Firefox 89 以降で使用されています。
+Firefox は **Proton** デザイン言語を **Nova** に置き換えました。以下の Lepton CSS ベースのデザイン — Lepton、Photon、Firefox UI Fix — は Proton 時代の Firefox の DOM と CSS を前提としているため、Firefox に同梱されなくなったスタイルに依存しています。
+
+これらは引き続き選択できますが、**推奨されなくなり**、将来のリリースで削除される可能性があります。**Proton** は推奨デザインであり、新しいプロファイルのデフォルトです。Floorp 独自の **Fluerial** は影響を受けません。
+
+Floorp Hub では、非推奨のデザインに **Deprecated** バッジ、Proton に **Recommended** バッジが表示され、非推奨のデザインを選択すると **Switch to recommended design** ボタン付きの通知が表示されます。
+
+:::
+
+:::note[一度だけ表示される移行通知]
+
+Nova への移行期間中、Floorp は Lepton 系デザインまたは関連するカスタムテーマを使用しているユーザーに、Floorp Hub の外側に一度だけ infobar を表示することがあります。**設定を開く** ボタンを押すと、この設定ページが開きます。この infobar は、Floorp Hub で非推奨のデザインを選択したときに表示される警告とは別のもので、[リモート通知](/docs/features/remote-notifications)によって配信されます。
+
+:::
+
+- Proton — **Recommended**
+
+Firefox の Proton 時代のデザインを再現したもので、Firefox 89 から Nova に置き換えられるまで使われていた外観です。推奨デザインであり、新しいプロファイルのデフォルトです。
 <img src={Proton} width="225px" height="75px"/>
 
 <hr />
 
-- Lepton
+- Lepton — **Deprecated**
 
 [black7375](https://github.com/black7375) によるカスタムデザイン。Microsoft Edge に似ているといわれています。
 <img src={Lepton} width="225px" height="75px"/>
 
 <hr />
 
-- Photon
+- Photon — **Deprecated**
 
-[black7375](https://github.com/black7375) によるカスタムデザイン。Firefox 88 以前で使用されていました。
+[black7375](https://github.com/black7375) によるカスタムデザイン。Firefox 88 以前の外観を再現しています。
 <img src={Photon} width="225px" height="75px"/>
 
 <hr />
 
-- Firefox UI Fix
+- Firefox UI Fix — **Deprecated**
 
-[black7375](https://github.com/black7375) によるカスタムデザイン。Firefox Proton の改善版です。
+[black7375](https://github.com/black7375) によるカスタムデザイン。Firefox の Proton 時代のデザインを強化したものです。
 <img src={ProtonFix} width="225px" height="75px"/>
 
 <hr />
 
 - Fluerial
 
-Floorp のオリジナルデザイン。マテリアルデザインにインスパイアされています。
+Material Design にインスパイアされた Floorp のオリジナルデザイン。Floorp 自身が保守しており、非推奨ではありません。
 <img src={Fluerial} width="225px" height="75px"/>
 
 <hr />

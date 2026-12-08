@@ -7,6 +7,16 @@ const sidebars = {
     'installation',
     {
       type: 'category',
+      label: 'Building Floorp',
+      link: {type: 'doc', id: 'building/building'},
+      items: [
+        'building/windows',
+        'building/mac',
+        'building/linux',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Features',
       link: {type: 'doc', id: 'features/features'},
       items: [
@@ -60,16 +70,6 @@ const sidebars = {
         'contributing/floorp',
         'contributing/floorp-docs',
         'contributing/donate',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Building Floorp',
-      link: {type: 'doc', id: 'building/building'},
-      items: [
-        'building/windows',
-        'building/mac',
-        'building/linux',
       ],
     },
     'roadmaps/roadmaps',

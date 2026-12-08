@@ -20,6 +20,30 @@
   "Contact Us": {
     "message": "お問い合わせ"
   },
+  "Official Floorp documentation": {
+    "message": "Floorp 公式ドキュメント"
+  },
+  "Guides for installing, customizing, and troubleshooting Floorp Browser.": {
+    "message": "Floorp Browser のインストール、カスタマイズ、トラブルシューティングに関するガイドです。"
+  },
+  "Install Floorp": {
+    "message": "Floorp をインストール"
+  },
+  "Set up Floorp on your desktop operating system.": {
+    "message": "デスクトップ OS に Floorp をセットアップします。"
+  },
+  "Explore features": {
+    "message": "機能を見る"
+  },
+  "Learn how workspaces, tab layouts, and customization work.": {
+    "message": "ワークスペース、タブレイアウト、カスタマイズの使い方を学びます。"
+  },
+  "Get support": {
+    "message": "サポートを受ける"
+  },
+  "Find answers to common questions and known issues.": {
+    "message": "よくある質問と既知の問題の回答を見つけます。"
+  },
   "theme.ErrorPageContent.title": {
     "message": "エラーが発生しました",
     "description": "The title of the fallback page when the page crashed"

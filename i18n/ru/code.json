@@ -20,6 +20,30 @@
   "Contact Us": {
     "message": "Свяжитесь с нами"
   },
+  "Official Floorp documentation": {
+    "message": "Официальная документация Floorp"
+  },
+  "Guides for installing, customizing, and troubleshooting Floorp Browser.": {
+    "message": "Руководства по установке, настройке и устранению неполадок Floorp Browser."
+  },
+  "Install Floorp": {
+    "message": "Установить Floorp"
+  },
+  "Set up Floorp on your desktop operating system.": {
+    "message": "Настройте Floorp в вашей настольной ОС."
+  },
+  "Explore features": {
+    "message": "Обзор функций"
+  },
+  "Learn how workspaces, tab layouts, and customization work.": {
+    "message": "Узнайте, как работают рабочие области, макеты вкладок и настройка интерфейса."
+  },
+  "Get support": {
+    "message": "Получить поддержку"
+  },
+  "Find answers to common questions and known issues.": {
+    "message": "Ответы на частые вопросы и сведения об известных проблемах."
+  },
   "theme.ErrorPageContent.title": {
     "message": "На странице произошёл сбой.",
     "description": "The title of the fallback page when the page crashed"

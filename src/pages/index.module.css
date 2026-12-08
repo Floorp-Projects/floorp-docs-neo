@@ -1,23 +1,344 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+.landing {
   position: relative;
-  overflow: hidden;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.5vw, 2.5rem) 0 clamp(2rem, 4vw, 4rem);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(137, 104, 255, 0.2);
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(76, 132, 255, 0.34), transparent 22rem),
+    radial-gradient(circle at 12% 100%, rgba(145, 76, 255, 0.34), transparent 24rem),
+    linear-gradient(135deg, #170832 0%, #26104f 52%, #101f55 100%);
+  box-shadow: 0 24px 80px rgba(32, 10, 78, 0.24);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: clamp(1rem, 4vw, 4rem);
+  bottom: clamp(1rem, 4vw, 3rem);
+  width: clamp(6rem, 15vw, 12rem);
+  height: clamp(6rem, 15vw, 12rem);
+  border: 3px solid rgba(151, 112, 255, 0.54);
+  border-left: 0;
+  border-top: 0;
+  pointer-events: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  min-height: clamp(420px, 56vh, 520px);
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.heroCopy {
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+.eyebrowDot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #73e6b4;
+  box-shadow: 0 0 0 4px rgba(115, 230, 180, 0.14);
+}
+
+.title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(3.25rem, 8vw, 6.75rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+}
+
+.title:lang(ru) {
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  letter-spacing: -0.055em;
+}
+
+.subtitle {
+  max-width: 580px;
+  margin: 1.4rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.35rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 0.8rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.primaryAction {
+  background: #5a1eff;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(53, 8, 197, 0.34);
+}
+
+.secondaryAction {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+}
+
+.primaryAction:hover,
+.secondaryAction:hover {
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.primaryAction:hover {
+  background: #6834ff;
+  box-shadow: 0 18px 42px rgba(53, 8, 197, 0.42);
+}
+
+.secondaryAction:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.logoPanel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 28px 90px rgba(6, 2, 28, 0.36);
+  backdrop-filter: blur(18px);
+}
+
+.logoGlow {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(104, 52, 255, 0.5), transparent 68%);
+  filter: blur(10px);
+}
+
+.logo {
+  position: relative;
+  width: 62%;
+  max-width: 240px;
+  filter: drop-shadow(0 24px 28px rgba(4, 2, 20, 0.32));
+  animation: floatLogo 7s ease-in-out infinite;
+}
+
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.quickCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  min-height: 8.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--floorp-border);
+  border-radius: 1.25rem;
+  background: var(--floorp-surface);
+  box-shadow: var(--floorp-shadow-sm);
+  color: var(--ifm-color-content);
+  text-decoration: none;
+  backdrop-filter: blur(16px);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.quickCard:hover {
+  border-color: rgba(90, 30, 255, 0.34);
+  box-shadow: var(--floorp-shadow-md);
+  color: var(--ifm-color-content);
+  text-decoration: none;
+  transform: translateY(-3px);
+}
+
+.quickCardIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, rgba(90, 30, 255, 0.14), rgba(20, 121, 255, 0.12));
+  color: var(--ifm-color-primary);
+  font-size: 1.25rem;
+}
+
+.quickCardBody {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.quickCardTitle {
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.quickCardDescription {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.quickCardArrow {
+  color: var(--ifm-color-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.quickCard:hover .quickCardArrow {
+  transform: translateX(3px);
+}
+
+@keyframes floatLogo {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    animation: none;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .quickCard,
+  .quickCardArrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .heroCopy {
+    max-width: none;
+  }
+
+  .logoPanel {
+    width: min(100%, 280px);
+    border-radius: 2rem;
+  }
+
+  .quickLinks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing {
+    width: min(100% - 1rem, 1180px);
+    padding-top: 0.5rem;
+  }
+
+  .heroGrid {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(2.7rem, 18vw, 4rem);
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+
+  .logoPanel {
+    display: none;
+  }
+
+  .quickCard {
+    min-height: auto;
+    padding: 1rem;
+  }
 }

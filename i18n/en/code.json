@@ -20,6 +20,30 @@
   "Contact Us": {
     "message": "Contact Us"
   },
+  "Official Floorp documentation": {
+    "message": "Official Floorp documentation"
+  },
+  "Guides for installing, customizing, and troubleshooting Floorp Browser.": {
+    "message": "Guides for installing, customizing, and troubleshooting Floorp Browser."
+  },
+  "Install Floorp": {
+    "message": "Install Floorp"
+  },
+  "Set up Floorp on your desktop operating system.": {
+    "message": "Set up Floorp on your desktop operating system."
+  },
+  "Explore features": {
+    "message": "Explore features"
+  },
+  "Learn how workspaces, tab layouts, and customization work.": {
+    "message": "Learn how workspaces, tab layouts, and customization work."
+  },
+  "Get support": {
+    "message": "Get support"
+  },
+  "Find answers to common questions and known issues.": {
+    "message": "Find answers to common questions and known issues."
+  },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
     "description": "The title of the fallback page when the page crashed"

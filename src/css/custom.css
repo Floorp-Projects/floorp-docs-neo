@@ -1,168 +1,137 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global Floorp documentation theme.
+ * The classic template bundles Infima; these tokens tune it toward Floorp's
+ * purple/blue product identity while preserving readable documentation pages.
  */
-
-/* You can override the default Infima variables here. */
 
 @import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css';
 
 :root {
-  --ifm-color-primary: #5309e8;
-  --ifm-color-primary-dark: #4b08d1;
-  --ifm-color-primary-darker: #4708c5;
-  --ifm-color-primary-darkest: #3a06a2;
-  --ifm-color-primary-light: #5e13f6;
-  --ifm-color-primary-lighter: #661ff6;
-  --ifm-color-primary-lightest: #7e42f8;
-  --ifm-color-content: #15131b;
-  --ifm-color-content-secondary: #837e8c;
-  --ifm-background-color: #f7f5ff;
-  --ifm-color-success: #00b05a;
-  --ifm-color-info: #00a8ef;
-  --ifm-color-warning: #fc8800;
-  --ifm-color-danger: #eb104c;
+  --ifm-color-primary: #4f18e7;
+  --ifm-color-primary-dark: #4615cf;
+  --ifm-color-primary-darker: #4113c2;
+  --ifm-color-primary-darkest: #35109d;
+  --ifm-color-primary-light: #6230ed;
+  --ifm-color-primary-lighter: #6c3cef;
+  --ifm-color-primary-lightest: #8b67f3;
+  --ifm-color-content: #171224;
+  --ifm-color-content-secondary: #625b73;
+  --ifm-color-success: #00a96b;
+  --ifm-color-info: #0076d6;
+  --ifm-color-warning: #d97706;
+  --ifm-color-danger: #dc2654;
+  --ifm-background-color: #f8f7fc;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.86);
+  --ifm-menu-color: #4f495e;
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-toc-link-color: var(--ifm-color-content-secondary);
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-dark);
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: #120233;
+  --ifm-global-radius: 0.75rem;
+  --floorp-accent: #5a1eff;
+  --floorp-accent-blue: #1479ff;
+  --floorp-border: rgba(79, 24, 231, 0.13);
+  --floorp-border-strong: rgba(79, 24, 231, 0.28);
+  --floorp-surface: rgba(255, 255, 255, 0.76);
+  --floorp-hover: rgba(90, 30, 255, 0.08);
+  --floorp-shadow-sm: 0 10px 30px rgba(39, 20, 86, 0.08);
+  --floorp-shadow-md: 0 18px 46px rgba(39, 20, 86, 0.13);
+  --docusaurus-highlighted-code-line-bg: rgba(90, 30, 255, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #bdb1ff;
-  --ifm-color-primary-dark: #9886ff;
-  --ifm-color-primary-darker: #8670ff;
-  --ifm-color-primary-darkest: #4f2fff;
-  --ifm-color-primary-light: #e2dcff;
-  --ifm-color-primary-lighter: #f4f2ff;
-  --ifm-color-primary-lightest: #ffffff;
-  --ifm-color-content: #f7f5ff;
-  --ifm-background-color: #1b1033;
-  --docusaurus-highlighted-code-line-bg: #000000;
+  --ifm-color-primary: #b39dff;
+  --ifm-color-primary-dark: #987fff;
+  --ifm-color-primary-darker: #896eff;
+  --ifm-color-primary-darkest: #6645ff;
+  --ifm-color-primary-light: #c5b5ff;
+  --ifm-color-primary-lighter: #d1c4ff;
+  --ifm-color-primary-lightest: #e9e4ff;
+  --ifm-color-content: #f3efff;
+  --ifm-color-content-secondary: #aaa2bf;
+  --ifm-background-color: #110a22;
+  --ifm-background-surface-color: #1c1531;
+  --ifm-navbar-background-color: rgba(17, 10, 34, 0.84);
+  --ifm-menu-color: #c7bfd9;
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --floorp-border: rgba(179, 157, 255, 0.16);
+  --floorp-border-strong: rgba(179, 157, 255, 0.34);
+  --floorp-surface: rgba(30, 22, 52, 0.74);
+  --floorp-hover: rgba(179, 157, 255, 0.1);
+  --floorp-shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --floorp-shadow-md: 0 18px 46px rgba(0, 0, 0, 0.32);
+  --docusaurus-highlighted-code-line-bg: rgba(179, 157, 255, 0.12);
 }
 
-.sp_container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 80vh;
-  width: 70%;
-  margin: auto;
-  padding: 0 50px;
-  box-sizing: border-box;
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(90, 30, 255, 0.07), transparent 28rem),
+    radial-gradient(circle at 92% 8%, rgba(20, 121, 255, 0.06), transparent 30rem),
+    var(--ifm-background-color);
+  text-rendering: optimizeLegibility;
 }
 
-.sp_container .left-section {
-  text-align: left;
+[data-theme='dark'] body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(90, 30, 255, 0.16), transparent 28rem),
+    radial-gradient(circle at 92% 8%, rgba(20, 121, 255, 0.12), transparent 30rem),
+    var(--ifm-background-color);
 }
 
-.sp_container .right-section {
-  text-align: center;
+::selection {
+  background: rgba(90, 30, 255, 0.2);
 }
 
-.sp_container h1 {
-  margin: 0;
-  font-size: 60px;
+:focus-visible {
+  outline: 3px solid rgba(90, 30, 255, 0.36);
+  outline-offset: 3px;
 }
 
-.sp_container p {
-  font-size: 24px;
-  margin: 10px 0 20px 0;
+/* Navigation */
+.navbar {
+  border-bottom: 1px solid var(--floorp-border);
+  background-color: var(--ifm-navbar-background-color);
+  box-shadow: none;
+  backdrop-filter: saturate(180%) blur(18px);
 }
 
-.sp_container .buttons {
-  display: flex;
-  gap: 10px;
+.navbar__brand {
+  margin-right: 1rem;
 }
 
-.sp_container button {
-  padding: 10px 20px;
-  font-size: 16px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+.navbar__title {
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
-.sp_container .get-started {
-  background-color: #6a4dff;
-  color: #faf7ff;
-  padding: 15px;
-  border-radius: 5px;
-  font-weight: bold;
+.navbar__logo {
+  margin-right: 0.6rem;
 }
 
-.sp_container .open-website {
-  background-color: #4332ff;
-  color: #faf7ff;
-  padding: 15px;
-  border-radius: 5px;
-  font-weight: bold;
+.navbar__link {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-.sp_container .logo {
-  width: 200px;
-  height: 200px;
+.navbar__link:hover {
+  background: var(--floorp-hover);
+  color: var(--ifm-color-primary);
 }
 
-/* Tablets */
-@media (max-width: 1000px) {
-  .sp_container {
-    flex-direction: column-reverse;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-
-  .sp_container .left-section,
-  .sp_container .right-section {
-    width: 100%;
-  }
-
-  .sp_container .buttons {
-    flex-direction: column;
-  }
-
-  .sp_container button {
-    width: 100%;
-    margin-bottom: 10px;
-  }
-
-  .sp_container .logo {
-    width: 200px;
-    height: 200px;
-  }
-
-  .sp_container h1 {
-    font-size: 36px;
-  }
-
-  .sp_container p {
-    font-size: 16px;
-  }
+.navbar__search-input {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(98, 91, 115, 0.09);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-/* Phones */
-@media (max-width: 480px) {
-  .sp_container {
-    width: 100%;
-  }
-
-  .sp_container h1 {
-    font-size: 24px;
-  }
-
-  .sp_container p {
-    font-size: 14px;
-  }
-
-  .sp_container .logo {
-    width: 160px;
-    height: 160px;
-  }
-
-  .sp_container button {
-    font-size: 14px;
-  }
+.navbar__search-input:focus {
+  border-color: var(--floorp-border-strong);
+  box-shadow: 0 0 0 4px rgba(90, 30, 255, 0.1);
 }
 
 .navbar__item.fa-brands {
@@ -170,11 +139,239 @@
   margin-right: 8px;
 }
 
+/* Documentation sidebar */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--floorp-border);
+}
 
-[aria-roledescription="gantt"] text {
+.theme-doc-sidebar-container .menu {
+  padding: 1rem 0.75rem 2rem;
+}
+
+.menu__link {
+  position: relative;
+  margin: 2px 0;
+  border-radius: 0.65rem;
+  color: var(--ifm-menu-color);
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0.48rem 0.7rem;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.menu__link:hover {
+  background: var(--floorp-hover);
+  color: var(--ifm-color-primary);
+}
+
+.menu__link--active,
+.menu__link--active:hover {
+  background: linear-gradient(90deg, rgba(90, 30, 255, 0.13), rgba(20, 121, 255, 0.07));
+  box-shadow: inset 3px 0 0 var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+.menu__caret:before {
+  transition: transform 150ms ease;
+}
+
+/* Documentation content */
+.theme-doc-markdown,
+.markdown {
+  line-height: 1.75;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  letter-spacing: -0.025em;
+}
+
+.markdown h1 {
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.markdown h2 {
+  margin-top: 2.35rem;
+}
+
+.markdown a {
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
+
+.markdown img {
+  border: 1px solid var(--floorp-border);
+  border-radius: 1rem;
+  box-shadow: var(--floorp-shadow-sm);
+}
+
+.markdown hr {
+  margin: 2.5rem 0;
+  opacity: 0.7;
+}
+
+.theme-admonition {
+  border-radius: 1rem;
+  box-shadow: var(--floorp-shadow-sm);
+  overflow: hidden;
+}
+
+.theme-admonition-note {
+  --ifm-alert-background-color: rgba(90, 30, 255, 0.08);
+  --ifm-alert-border-color: rgba(90, 30, 255, 0.34);
+}
+
+.theme-admonition-info {
+  --ifm-alert-background-color: rgba(0, 118, 214, 0.09);
+  --ifm-alert-border-color: rgba(0, 118, 214, 0.36);
+}
+
+.theme-admonition-tip {
+  --ifm-alert-background-color: rgba(0, 169, 107, 0.1);
+  --ifm-alert-border-color: rgba(0, 169, 107, 0.36);
+}
+
+.theme-admonition-warning,
+.theme-admonition-caution {
+  --ifm-alert-background-color: rgba(217, 119, 6, 0.13);
+  --ifm-alert-border-color: rgba(217, 119, 6, 0.4);
+}
+
+.theme-admonition-danger {
+  --ifm-alert-background-color: rgba(220, 38, 84, 0.1);
+  --ifm-alert-border-color: rgba(220, 38, 84, 0.38);
+}
+
+[data-theme='dark'] .theme-admonition-note {
+  --ifm-alert-background-color: rgba(179, 157, 255, 0.12);
+}
+
+[data-theme='dark'] .theme-admonition-info {
+  --ifm-alert-background-color: rgba(20, 121, 255, 0.15);
+}
+
+[data-theme='dark'] .theme-admonition-tip {
+  --ifm-alert-background-color: rgba(0, 169, 107, 0.16);
+}
+
+[data-theme='dark'] .theme-admonition-warning,
+[data-theme='dark'] .theme-admonition-caution {
+  --ifm-alert-background-color: rgba(217, 119, 6, 0.18);
+}
+
+[data-theme='dark'] .theme-admonition-danger {
+  --ifm-alert-background-color: rgba(220, 38, 84, 0.16);
+}
+
+.theme-admonition > div:first-child {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.theme-code-block {
+  border: 1px solid var(--floorp-border);
+  border-radius: 1rem;
+  box-shadow: var(--floorp-shadow-sm);
+  overflow: hidden;
+}
+
+/* Generated cards, category indexes, and pagination */
+.card {
+  border: 1px solid var(--floorp-border);
+  border-radius: 1rem;
+  background: var(--floorp-surface);
+  box-shadow: var(--floorp-shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card:hover {
+  border-color: var(--floorp-border-strong);
+  box-shadow: var(--floorp-shadow-md);
+  transform: translateY(-2px);
+}
+
+.pagination-nav__link {
+  border: 1px solid var(--floorp-border);
+  border-radius: 1rem;
+  background: var(--floorp-surface);
+  padding: 1rem 1.15rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--floorp-border-strong);
+  box-shadow: var(--floorp-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.pagination-nav__sublabel {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pagination-nav__label {
+  font-weight: 700;
+}
+
+/* Breadcrumbs and table of contents */
+.breadcrumbs__link {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.table-of-contents__link {
+  border-radius: 0.45rem;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.table-of-contents__link:hover {
+  background: var(--floorp-hover);
+  color: var(--ifm-color-primary);
+}
+
+.table-of-contents__link--active,
+.table-of-contents__link--active:hover {
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+/* Mermaid diagrams in docs */
+[aria-roledescription='gantt'] text {
   font-size: 25px;
 }
 
 .titleText {
   font-size: 30px !important;
+}
+
+@media (max-width: 996px) {
+  .theme-doc-sidebar-container .menu {
+    padding-top: 0.65rem;
+  }
+
+  .navbar__search {
+    max-width: 11rem;
+  }
+
+  .navbar__search-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar__items--right > .navbar__item.fa-brands {
+    display: none;
+  }
+
+  .navbar__search {
+    max-width: 8.5rem;
+  }
 }

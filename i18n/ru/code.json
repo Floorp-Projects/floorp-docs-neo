@@ -14,11 +14,17 @@
   "home.cards.workspaces.description": {
     "message": "Группируйте вкладки по задачам и синхронизируйте рабочие пространства."
   },
-  "home.cards.tabCustomization.title": {
-    "message": "Поведение и отображение вкладок"
+  "home.cards.startAndHub.title": {
+    "message": "Floorp Start и Floorp Hub"
   },
-  "home.cards.tabCustomization.description": {
-    "message": "Настройте открытие, прокрутку и внешний вид вкладок."
+  "home.cards.startAndHub.description": {
+    "message": "Узнайте, где начинаются настройки и кастомизация Floorp."
+  },
+  "home.cards.tabBarLayout.title": {
+    "message": "Панель вкладок"
+  },
+  "home.cards.tabBarLayout.description": {
+    "message": "Выберите горизонтальные или вертикальные вкладки и настройте панель."
   },
   "home.cards.panelSidebar.title": {
     "message": "Боковая панель"
@@ -26,11 +32,11 @@
   "home.cards.panelSidebar.description": {
     "message": "Держите часто используемые сайты и инструменты в одном клике."
   },
-  "home.cards.faq.title": {
-    "message": "FAQ"
+  "home.cards.issueTracker.title": {
+    "message": "Частые проблемы"
   },
-  "home.cards.faq.description": {
-    "message": "Ответы на частые вопросы о Floorp и его возможностях."
+  "home.cards.issueTracker.description": {
+    "message": "Проверьте известные ограничения DRM, Flatpak, portable-версии и мобильной версии."
   },
   "Floorp Docs": {
     "message": "Документация Floorp"

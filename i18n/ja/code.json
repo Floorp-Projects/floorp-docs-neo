@@ -14,11 +14,17 @@
   "home.cards.workspaces.description": {
     "message": "タブを用途ごとにグループ化し、ワークスペースを同期できます。"
   },
-  "home.cards.tabCustomization.title": {
-    "message": "タブの動作と表示"
+  "home.cards.startAndHub.title": {
+    "message": "Floorp Start と Floorp Hub"
   },
-  "home.cards.tabCustomization.description": {
-    "message": "タブを開く位置、スクロール、見た目をカスタマイズします。"
+  "home.cards.startAndHub.description": {
+    "message": "Floorp の設定とカスタマイズの起点を確認します。"
+  },
+  "home.cards.tabBarLayout.title": {
+    "message": "タブバーのレイアウト"
+  },
+  "home.cards.tabBarLayout.description": {
+    "message": "横置き・縦置きタブを選択し、タブバーを設定します。"
   },
   "home.cards.panelSidebar.title": {
     "message": "パネルサイドバー"
@@ -26,11 +32,11 @@
   "home.cards.panelSidebar.description": {
     "message": "よく使うサイトやツールにワンクリックでアクセスします。"
   },
-  "home.cards.faq.title": {
-    "message": "よくある質問"
+  "home.cards.issueTracker.title": {
+    "message": "既知の問題"
   },
-  "home.cards.faq.description": {
-    "message": "Floorp とその機能に関するよくある質問への回答です。"
+  "home.cards.issueTracker.description": {
+    "message": "DRM、Flatpak、ポータブル版、モバイル版の既知の制限を確認します。"
   },
   "Floorp Docs": {
     "message": "Floorp Docs"

@@ -16,6 +16,16 @@ const popularTopics = [
     to: '/docs/installation',
   },
   {
+    icon: 'fa-solid fa-compass',
+    title: <Translate id="home.cards.startAndHub.title">Floorp Start and Floorp Hub</Translate>,
+    description: (
+      <Translate id="home.cards.startAndHub.description">
+        Learn where Floorp settings and browser customization begin.
+      </Translate>
+    ),
+    to: '/docs/features/start-and-hub',
+  },
+  {
     icon: 'fa-solid fa-layer-group',
     title: <Translate id="home.cards.workspaces.title">Workspaces</Translate>,
     description: (
@@ -27,13 +37,13 @@ const popularTopics = [
   },
   {
     icon: 'fa-solid fa-table-columns',
-    title: <Translate id="home.cards.tabCustomization.title">Tab Behavior and Display</Translate>,
+    title: <Translate id="home.cards.tabBarLayout.title">Tab Bar Layout</Translate>,
     description: (
-      <Translate id="home.cards.tabCustomization.description">
-        Customize how tabs open, scroll, and appear.
+      <Translate id="home.cards.tabBarLayout.description">
+        Choose horizontal or vertical tabs and configure the tab bar.
       </Translate>
     ),
-    to: '/docs/features/tab-customization',
+    to: '/docs/features/tab-bar-layout',
   },
   {
     icon: 'fa-solid fa-rectangle-list',
@@ -46,14 +56,14 @@ const popularTopics = [
     to: '/docs/features/panel-sidebar',
   },
   {
-    icon: 'fa-solid fa-circle-question',
-    title: <Translate id="home.cards.faq.title">FAQ</Translate>,
+    icon: 'fa-solid fa-screwdriver-wrench',
+    title: <Translate id="home.cards.issueTracker.title">Common Issues</Translate>,
     description: (
-      <Translate id="home.cards.faq.description">
-        Answers to common questions about Floorp and its features.
+      <Translate id="home.cards.issueTracker.description">
+        Check known DRM, Flatpak, portable, and mobile limitations.
       </Translate>
     ),
-    to: '/docs/other/faq',
+    to: '/docs/issue-tracker',
   },
 ];
 

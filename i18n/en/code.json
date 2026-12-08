@@ -14,11 +14,17 @@
   "home.cards.workspaces.description": {
     "message": "Group tabs by task and keep each workspace synchronized."
   },
-  "home.cards.tabCustomization.title": {
-    "message": "Tab Behavior and Display"
+  "home.cards.startAndHub.title": {
+    "message": "Floorp Start and Floorp Hub"
   },
-  "home.cards.tabCustomization.description": {
-    "message": "Customize how tabs open, scroll, and appear."
+  "home.cards.startAndHub.description": {
+    "message": "Learn where Floorp settings and browser customization begin."
+  },
+  "home.cards.tabBarLayout.title": {
+    "message": "Tab Bar Layout"
+  },
+  "home.cards.tabBarLayout.description": {
+    "message": "Choose horizontal or vertical tabs and configure the tab bar."
   },
   "home.cards.panelSidebar.title": {
     "message": "Panel Sidebar"
@@ -26,11 +32,11 @@
   "home.cards.panelSidebar.description": {
     "message": "Keep frequently used websites and tools one click away."
   },
-  "home.cards.faq.title": {
-    "message": "FAQ"
+  "home.cards.issueTracker.title": {
+    "message": "Common Issues"
   },
-  "home.cards.faq.description": {
-    "message": "Answers to common questions about Floorp and its features."
+  "home.cards.issueTracker.description": {
+    "message": "Check known DRM, Flatpak, portable, and mobile limitations."
   },
   "Floorp Docs": {
     "message": "Floorp Docs"

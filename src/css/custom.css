@@ -353,6 +353,10 @@ body {
 }
 
 @media (max-width: 996px) {
+  .navbar {
+    backdrop-filter: none;
+  }
+
   .theme-doc-sidebar-container .menu {
     padding-top: 0.65rem;
   }

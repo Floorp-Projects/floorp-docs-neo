@@ -1,4 +1,37 @@
 {
+  "home.popularTopics.title": {
+    "message": "Популярные разделы"
+  },
+  "home.cards.installation.title": {
+    "message": "Установка"
+  },
+  "home.cards.installation.description": {
+    "message": "Установите Floorp в Windows, macOS или Linux."
+  },
+  "home.cards.workspaces.title": {
+    "message": "Рабочие пространства"
+  },
+  "home.cards.workspaces.description": {
+    "message": "Группируйте вкладки по задачам и синхронизируйте рабочие пространства."
+  },
+  "home.cards.tabCustomization.title": {
+    "message": "Поведение и отображение вкладок"
+  },
+  "home.cards.tabCustomization.description": {
+    "message": "Настройте открытие, прокрутку и внешний вид вкладок."
+  },
+  "home.cards.panelSidebar.title": {
+    "message": "Боковая панель"
+  },
+  "home.cards.panelSidebar.description": {
+    "message": "Держите часто используемые сайты и инструменты в одном клике."
+  },
+  "home.cards.faq.title": {
+    "message": "FAQ"
+  },
+  "home.cards.faq.description": {
+    "message": "Ответы на частые вопросы о Floorp и его возможностях."
+  },
   "Floorp Docs": {
     "message": "Документация Floorp"
   },

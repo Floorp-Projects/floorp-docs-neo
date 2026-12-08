@@ -1,38 +1,116 @@
 import Layout from '@theme/Layout';
-
-import FloorpLogo from "/static/img/favicon.png"
-import Link from "@docusaurus/core/lib/client/exports/Link";
-
+import Link from '@docusaurus/Link';
 import Translate from '@docusaurus/Translate';
 
+import FloorpLogo from '/static/img/favicon.png';
+
+const popularTopics = [
+  {
+    icon: 'fa-solid fa-download',
+    title: <Translate id="home.cards.installation.title">Installation</Translate>,
+    description: (
+      <Translate id="home.cards.installation.description">
+        Install Floorp on Windows, macOS, or Linux.
+      </Translate>
+    ),
+    to: '/docs/installation',
+  },
+  {
+    icon: 'fa-solid fa-layer-group',
+    title: <Translate id="home.cards.workspaces.title">Workspaces</Translate>,
+    description: (
+      <Translate id="home.cards.workspaces.description">
+        Group tabs by task and keep each workspace synchronized.
+      </Translate>
+    ),
+    to: '/docs/features/workspaces',
+  },
+  {
+    icon: 'fa-solid fa-table-columns',
+    title: <Translate id="home.cards.tabCustomization.title">Tab Behavior and Display</Translate>,
+    description: (
+      <Translate id="home.cards.tabCustomization.description">
+        Customize how tabs open, scroll, and appear.
+      </Translate>
+    ),
+    to: '/docs/features/tab-customization',
+  },
+  {
+    icon: 'fa-solid fa-rectangle-list',
+    title: <Translate id="home.cards.panelSidebar.title">Panel Sidebar</Translate>,
+    description: (
+      <Translate id="home.cards.panelSidebar.description">
+        Keep frequently used websites and tools one click away.
+      </Translate>
+    ),
+    to: '/docs/features/panel-sidebar',
+  },
+  {
+    icon: 'fa-solid fa-circle-question',
+    title: <Translate id="home.cards.faq.title">FAQ</Translate>,
+    description: (
+      <Translate id="home.cards.faq.description">
+        Answers to common questions about Floorp and its features.
+      </Translate>
+    ),
+    to: '/docs/other/faq',
+  },
+];
+
 function DocsLabels() {
-    return (
-        <div className="sp_container">
-            <div className="left-section">
-                <h1>
-                    <Translate>Floorp Docs</Translate>
-                </h1>
-                <p><Translate>Do you have any questions?</Translate></p>
-                <div className="buttons">
-                    <Link className="get-started" to="/docs">
-                        <Translate>Get Started</Translate>
-                    </Link>
-                    <Link className="open-website" to='https://floorp.app'>
-                        <Translate>Floorp Website</Translate>
-                    </Link>
-                </div>
-            </div>
-            <div className="right-section">
-                <img src={FloorpLogo} alt="Floorp Logo" className="logo" />
-            </div>
+  return (
+    <div className="sp_container">
+      <div className="left-section">
+        <h1>
+          <Translate>Floorp Docs</Translate>
+        </h1>
+        <p><Translate>Do you have any questions?</Translate></p>
+        <div className="buttons">
+          <Link className="get-started" to="/docs">
+            <Translate>Get Started</Translate>
+          </Link>
+          <Link className="open-website" to="https://floorp.app">
+            <Translate>Floorp Website</Translate>
+          </Link>
         </div>
-    );
+      </div>
+      <div className="right-section">
+        <img src={FloorpLogo} alt="Floorp Logo" className="logo" />
+      </div>
+    </div>
+  );
+}
+
+function PopularTopics() {
+  return (
+    <section className="popular-topics" aria-labelledby="popular-topics-title">
+      <h2 id="popular-topics-title">
+        <Translate id="home.popularTopics.title">Popular topics</Translate>
+      </h2>
+      <div className="popular-topics__grid">
+        {popularTopics.map((topic) => (
+          <Link className="topic-card" to={topic.to} key={topic.to}>
+            <span className="topic-card__icon" aria-hidden="true">
+              <i className={topic.icon} />
+            </span>
+            <span className="topic-card__content">
+              <span className="topic-card__title">{topic.title}</span>
+              <span className="topic-card__description">{topic.description}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
-    return (
-        <Layout noFooter={true}>
-            < DocsLabels />
-        </Layout>
-    );
+  return (
+    <Layout noFooter={true}>
+      <main>
+        <DocsLabels />
+        <PopularTopics />
+      </main>
+    </Layout>
+  );
 }

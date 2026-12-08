@@ -3,37 +3,28 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.tutorialSidebar.category.features": {
+  "sidebar.tutorialSidebar.category.Features": {
     "message": "Функции",
     "description": "The label for category Features in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Design.link.generated-index.description": {
-    "message": "Этот раздел посвящен настройке вашего Floorp",
-    "description": "The generated-index page description for category Design in sidebar tutorialSidebar"
-  },
-  
   "sidebar.tutorialSidebar.category.Issue Tracker": {
     "message": "Трекер проблем",
     "description": "The label for category Issue Tracker in sidebar tutorialSidebar"
-  },
-  "sidebar.tutorialSidebar.category.Issue Tracker.link.generated-index.description": {
-    "message": "This section is the Floorp Issue tracker",
-    "description": "The generated-index page description for category Issue Tracker in sidebar tutorialSidebar"
-  },
-  "sidebar.tutorialSidebar.category.Building Floorp": {
-    "message": "Сборка Floorp",
-    "description": "The label for category Building Floorp in sidebar tutorialSidebar"
-  },
-  "sidebar.tutorialSidebar.category.Building Floorp.link.generated-index.description": {
-    "message": "Этот раздел посвящен компиляции Floorp из исходного кода",
-    "description": "Этот раздел посвящен компиляции Floorp из исходного кода"
   },
   "sidebar.tutorialSidebar.category.Other": {
     "message": "Другое",
     "description": "The label for category Other in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Other.link.generated-index.description": {
-    "message": "This section is dedicated to other issues/tricks,",
-    "description": "The generated-index page description for category Other in sidebar tutorialSidebar"
+  "sidebar.tutorialSidebar.category.Contributing": {
+    "message": "Участие в разработке",
+    "description": "The label for category Contributing in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Building Floorp": {
+    "message": "Сборка Floorp",
+    "description": "The label for category Building Floorp in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Project Values": {
+    "message": "Ценности проекта",
+    "description": "The label for category Project Values in sidebar tutorialSidebar"
   }
 }

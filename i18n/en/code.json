@@ -1,4 +1,37 @@
 {
+  "home.popularTopics.title": {
+    "message": "Popular topics"
+  },
+  "home.cards.installation.title": {
+    "message": "Installation"
+  },
+  "home.cards.installation.description": {
+    "message": "Install Floorp on Windows, macOS, or Linux."
+  },
+  "home.cards.workspaces.title": {
+    "message": "Workspaces"
+  },
+  "home.cards.workspaces.description": {
+    "message": "Group tabs by task and keep each workspace synchronized."
+  },
+  "home.cards.tabCustomization.title": {
+    "message": "Tab Behavior and Display"
+  },
+  "home.cards.tabCustomization.description": {
+    "message": "Customize how tabs open, scroll, and appear."
+  },
+  "home.cards.panelSidebar.title": {
+    "message": "Panel Sidebar"
+  },
+  "home.cards.panelSidebar.description": {
+    "message": "Keep frequently used websites and tools one click away."
+  },
+  "home.cards.faq.title": {
+    "message": "FAQ"
+  },
+  "home.cards.faq.description": {
+    "message": "Answers to common questions about Floorp and its features."
+  },
   "Floorp Docs": {
     "message": "Floorp Docs"
   },

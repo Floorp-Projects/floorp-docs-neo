@@ -3,11 +3,7 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.tutorialSidebar.category.Building": {
-    "message": "ビルド",
-    "description": "The label for category Building in sidebar tutorialSidebar"
-  },
-  "sidebar.tutorialSidebar.category.features": {
+  "sidebar.tutorialSidebar.category.Features": {
     "message": "機能",
     "description": "The label for category Features in sidebar tutorialSidebar"
   },
@@ -18,5 +14,17 @@
   "sidebar.tutorialSidebar.category.Other": {
     "message": "その他",
     "description": "The label for category Other in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Contributing": {
+    "message": "貢献",
+    "description": "The label for category Contributing in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Building Floorp": {
+    "message": "ビルド",
+    "description": "The label for category Building Floorp in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Project Values": {
+    "message": "プロジェクトの価値観",
+    "description": "The label for category Project Values in sidebar tutorialSidebar"
   }
 }

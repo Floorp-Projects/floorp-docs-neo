@@ -45,10 +45,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 80vh;
+  min-height: 56vh;
   width: 70%;
   margin: auto;
-  padding: 0 50px;
+  padding: 48px 50px 24px;
   box-sizing: border-box;
 }
 
@@ -162,6 +162,107 @@
 
   .sp_container button {
     font-size: 14px;
+  }
+}
+
+.popular-topics {
+  width: 70%;
+  margin: 0 auto;
+  padding: 0 50px 72px;
+  box-sizing: border-box;
+}
+
+.popular-topics h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.popular-topics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.topic-card {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  color: var(--ifm-color-content);
+  background: #ffffff;
+  border: 1px solid rgba(83, 9, 232, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(27, 16, 51, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+[data-theme='dark'] .topic-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(189, 177, 255, 0.2);
+  box-shadow: none;
+}
+
+.topic-card:hover {
+  color: var(--ifm-color-content);
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 12px 28px rgba(83, 9, 232, 0.14);
+  transform: translateY(-2px);
+}
+
+.topic-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--ifm-color-primary);
+  background: rgba(83, 9, 232, 0.08);
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+[data-theme='dark'] .topic-card__icon {
+  background: rgba(189, 177, 255, 0.12);
+}
+
+.topic-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topic-card__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.topic-card__description {
+  color: var(--ifm-color-content-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .popular-topics {
+    width: 100%;
+    padding: 0 24px 56px;
+    text-align: center;
+  }
+
+  .popular-topics__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topic-card {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .popular-topics__grid {
+    grid-template-columns: 1fr;
   }
 }
 

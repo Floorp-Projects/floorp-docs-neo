@@ -1,4 +1,37 @@
 {
+  "home.popularTopics.title": {
+    "message": "人気のトピック"
+  },
+  "home.cards.installation.title": {
+    "message": "インストール"
+  },
+  "home.cards.installation.description": {
+    "message": "Windows・macOS・Linux に Floorp をインストールします。"
+  },
+  "home.cards.workspaces.title": {
+    "message": "ワークスペース"
+  },
+  "home.cards.workspaces.description": {
+    "message": "タブを用途ごとにグループ化し、ワークスペースを同期できます。"
+  },
+  "home.cards.tabCustomization.title": {
+    "message": "タブの動作と表示"
+  },
+  "home.cards.tabCustomization.description": {
+    "message": "タブを開く位置、スクロール、見た目をカスタマイズします。"
+  },
+  "home.cards.panelSidebar.title": {
+    "message": "パネルサイドバー"
+  },
+  "home.cards.panelSidebar.description": {
+    "message": "よく使うサイトやツールにワンクリックでアクセスします。"
+  },
+  "home.cards.faq.title": {
+    "message": "よくある質問"
+  },
+  "home.cards.faq.description": {
+    "message": "Floorp とその機能に関するよくある質問への回答です。"
+  },
   "Floorp Docs": {
     "message": "Floorp Docs"
   },

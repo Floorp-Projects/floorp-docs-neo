@@ -50,9 +50,67 @@ const config = {
       'docusaurus-lunr-search',
       {
         languages: ['en', 'ru', 'ja']
-      } 
+      }
     ],
-
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {
+            to: '/docs/features/workspaces',
+            from: [
+              '/docs/features/how-to-use-workspaces',
+              '/docs/issue-tracker/workspaces-tabs-reset',
+            ],
+          },
+          {
+            to: '/docs/features/webapps',
+            from: '/docs/features/how-to-use-pwa',
+          },
+          {
+            to: '/docs/features/mouse-gestures',
+            from: [
+              '/docs/features/how-to-use-gesture',
+              '/docs/features/gesture',
+            ],
+          },
+          {
+            to: '/docs/features/interface-and-themes',
+            from: '/docs/features/design-customization',
+          },
+          {
+            to: '/docs/features/tab-bar-layout',
+            from: [
+              '/docs/features/about-vertical-tab-bar',
+              '/docs/features/tab-bar-customization',
+            ],
+          },
+          {
+            to: '/docs/features/shortcuts-and-palette',
+            from: '/docs/features/shortcuts',
+          },
+          {
+            to: '/docs/features/hide-screen-display',
+            from: '/docs/features/share-and-zen-modes',
+          },
+          {
+            to: '/docs/contributing/floorp-docs',
+            from: '/docs/other/contributing',
+          },
+          {
+            to: '/docs/contributing/floorp',
+            from: '/docs/other/join',
+          },
+          {
+            to: '/docs/issue-tracker',
+            from: [
+              '/docs/issue-tracker/extension-installation',
+              '/docs/issue-tracker/ua',
+            ],
+          },
+        ],
+      },
+    ],
   ],
 
   // Even if you don't use internationalization, you can use this field to set
@@ -91,6 +149,8 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
+          editUrl: 'https://github.com/Floorp-Projects/floorp-docs-neo/tree/dev/',
+          editLocalizedFiles: true,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true
         },

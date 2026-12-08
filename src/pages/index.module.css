@@ -62,6 +62,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
   margin-bottom: 1.25rem;
   padding: 0.42rem 0.78rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -93,7 +94,7 @@
 }
 
 .title:lang(ru) {
-  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  font-size: clamp(2rem, 10vw, 4.8rem);
   letter-spacing: -0.055em;
 }
 
@@ -318,6 +319,11 @@
 
   .hero::after {
     display: none;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
   }
 
   .title {

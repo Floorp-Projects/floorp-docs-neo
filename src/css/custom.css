@@ -165,19 +165,19 @@
   }
 }
 
-.popular-topics {
+.essential-topics {
   width: 70%;
   margin: 0 auto;
   padding: 0 50px 72px;
   box-sizing: border-box;
 }
 
-.popular-topics h2 {
+.essential-topics h2 {
   font-size: 32px;
   margin-bottom: 24px;
 }
 
-.popular-topics__grid {
+.essential-topics__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -245,13 +245,13 @@
 }
 
 @media (max-width: 1000px) {
-  .popular-topics {
+  .essential-topics {
     width: 100%;
     padding: 0 24px 56px;
     text-align: center;
   }
 
-  .popular-topics__grid {
+  .essential-topics__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -261,7 +261,7 @@
 }
 
 @media (max-width: 640px) {
-  .popular-topics__grid {
+  .essential-topics__grid {
     grid-template-columns: 1fr;
   }
 }

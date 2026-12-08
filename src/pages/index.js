@@ -4,7 +4,7 @@ import Translate from '@docusaurus/Translate';
 
 import FloorpLogo from '/static/img/favicon.png';
 
-const popularTopics = [
+const essentialTopics = [
   {
     icon: 'fa-solid fa-download',
     title: <Translate id="home.cards.installation.title">Installation</Translate>,
@@ -91,14 +91,14 @@ function DocsLabels() {
   );
 }
 
-function PopularTopics() {
+function EssentialTopics() {
   return (
-    <section className="popular-topics" aria-labelledby="popular-topics-title">
-      <h2 id="popular-topics-title">
-        <Translate id="home.popularTopics.title">Popular topics</Translate>
+    <section className="essential-topics" aria-labelledby="essential-topics-title">
+      <h2 id="essential-topics-title">
+        <Translate id="home.essentialTopics.title">Essential guides</Translate>
       </h2>
-      <div className="popular-topics__grid">
-        {popularTopics.map((topic) => (
+      <div className="essential-topics__grid">
+        {essentialTopics.map((topic) => (
           <Link className="topic-card" to={topic.to} key={topic.to}>
             <span className="topic-card__icon" aria-hidden="true">
               <i className={topic.icon} />
@@ -119,7 +119,7 @@ export default function Home() {
     <Layout noFooter={true}>
       <main>
         <DocsLabels />
-        <PopularTopics />
+        <EssentialTopics />
       </main>
     </Layout>
   );

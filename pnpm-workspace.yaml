@@ -22,6 +22,10 @@ overrides:
   postcss-selector-parser: '>=7.1.6'
   webpack-dev-middleware: '>=7.4.6'
   cross-spawn: '>=7.1.0 <8'
+  websocket-driver: '>=0.8.3'
+  ws: '>=8.23.0'
+  http-proxy-middleware: '>=2.0.12'
+  terser: '>=5.51.3'
 allowBuilds:
   '@swc/core': true
   esbuild: true

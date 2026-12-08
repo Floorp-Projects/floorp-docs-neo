@@ -94,7 +94,7 @@
 }
 
 .title:lang(ru) {
-  font-size: clamp(2rem, 10vw, 4.8rem);
+  font-size: clamp(2rem, 5vw, 4.8rem);
   letter-spacing: -0.055em;
 }
 

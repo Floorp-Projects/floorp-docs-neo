@@ -1,0 +1,90 @@
+---
+title: Nix で Floorp をインストールする
+sidebar_label: Nix
+sidebar_position: 2.5
+description: Linux 向け Floorp 安定版の起動方法、floorp-bin からの移行、NixOS と Home Manager での導入・更新方法を説明します。
+---
+
+[公式の Floorp Flake](https://github.com/Floorp-Projects/Floorp-Nix) は、**Linux の x86_64 と ARM64** 向けに安定版の公式バイナリを提供します。Daylight と Starlight は対象外です。
+
+**更新には Nix を使います。** Nix 版ではブラウザー内の自動更新が無効です。更新後は Floorp を再起動してください。
+
+## インストールせずに試す
+
+[`nix-command` と `flakes`](https://wiki.nixos.org/wiki/Flakes#Setup) を有効にし、次のコマンドで起動します。継続して使う場合は、以下の導入方法から **1 つ** 選んでください。
+
+```sh
+nix run github:Floorp-Projects/Floorp-Nix
+```
+
+## Nixpkgs 版から移行する
+
+[Nixpkgs から `floorp-bin` が削除されました](https://github.com/NixOS/nixpkgs/pull/594421)。既存の環境は自動で切り替わりません。移行前に Floorp を終了し、ブラウザーのプロファイルをバックアップしてください。旧パッケージを削除するときも、ブラウザーのプロファイルは残してください。
+
+- **Nix プロファイル** — `nix profile list` で旧パッケージの名前を確認し、`nix profile remove NAME` の `NAME` にその名前を指定して削除します。
+- **NixOS または Home Manager** — パッケージ一覧の `pkgs.floorp-bin` を後述の Flake のパッケージに置き換えます。すでにモジュールで Floorp を管理している場合は、重複して導入せず、モジュールのパッケージ指定を変更します。
+
+## Nix プロファイルにインストールする
+
+普段使用するユーザーで実行します。
+
+```sh
+nix profile install github:Floorp-Projects/Floorp-Nix#floorp
+nix profile list
+```
+
+`nix profile list` に表示された名前が `floorp` と異なる場合は、その名前に読み替えてください。更新には `nix profile upgrade floorp`、アンインストールには `nix profile remove floorp` を使います。
+
+## NixOS と Home Manager
+
+既存の `flake.nix` のトップレベルに次の入力を追加します。`outputs` の引数にも、既存の入力を残したまま `floorp` を追加します。
+
+```nix
+inputs.floorp.url = "github:Floorp-Projects/Floorp-Nix";
+```
+
+### NixOS
+
+`nixpkgs.lib.nixosSystem` の引数に `specialArgs.floorp = floorp;` を追加して、モジュールに `floorp` を渡します。システム設定に次のようにパッケージを追加します。
+
+```nix
+{ pkgs, floorp, ... }:
+{
+  environment.systemPackages = [
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}
+```
+
+### 単体で使用する Home Manager
+
+`home-manager.lib.homeManagerConfiguration` の引数に `extraSpecialArgs.floorp = floorp;` を追加します。ホーム設定に次のようにパッケージを追加します。
+
+```nix
+{ pkgs, floorp, ... }:
+{
+  home.packages = [
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}
+```
+
+すでに `programs.floorp.enable` を使っている場合は、上の `home.packages` の代わりに、同じモジュール内で次のように指定します。
+
+```nix
+programs.floorp.package = floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+```
+
+### 設定の反映・更新・削除
+
+`flake.nix` があるディレクトリで、利用する構成に合ったコマンドを実行します。`HOST` または `USER` は実際の構成名に置き換えてください。
+
+```sh
+# NixOS
+sudo nixos-rebuild switch --flake .#HOST
+
+# Home Manager
+home-manager switch --flake .#USER
+```
+
+更新時は同じディレクトリで `nix flake update floorp` を実行し、設定を再度反映して Floorp を再起動します。アンインストールするときは、パッケージと不要になった Floorp 用の入力・引数を削除し、設定を再度反映します。

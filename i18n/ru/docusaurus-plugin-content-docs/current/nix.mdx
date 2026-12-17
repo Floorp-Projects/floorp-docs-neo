@@ -1,0 +1,90 @@
+---
+title: Установка Floorp через Nix
+sidebar_label: Nix
+sidebar_position: 2.5
+description: Запуск Floorp Stable в Linux, переход с floorp-bin и обновление через Nix, NixOS или Home Manager.
+---
+
+[Официальный флейк Floorp](https://github.com/Floorp-Projects/Floorp-Nix) использует официальные сборки стабильной версии для **Linux на x86_64 и ARM64**. Версии Daylight и Starlight не поддерживаются.
+
+**Обновляйте Floorp через Nix.** Встроенное обновление браузера отключено. После обновления перезапустите Floorp.
+
+## Запуск без установки
+
+Включите [`nix-command` и `flakes`](https://wiki.nixos.org/wiki/Flakes#Setup) и выполните команду ниже. Для постоянной установки выберите один из предложенных способов.
+
+```sh
+nix run github:Floorp-Projects/Floorp-Nix
+```
+
+## Переход с Nixpkgs
+
+[Пакет `floorp-bin` удалён из Nixpkgs](https://github.com/NixOS/nixpkgs/pull/594421). Автоматического перехода нет. Закройте Floorp и сделайте резервную копию профиля браузера. При удалении старого пакета сохраните профиль браузера.
+
+- **Профиль Nix** — Узнайте имя старого пакета с помощью `nix profile list` и подставьте его вместо `NAME` в команду `nix profile remove NAME`.
+- **NixOS или Home Manager** — Замените `pkgs.floorp-bin` в списке пакетов на пакет из флейка, как показано ниже. Если вы управляете Floorp через модуль, измените параметр пакета в модуле, чтобы избежать двойной установки.
+
+## Установка в профиль Nix
+
+Выполните команды от имени обычного пользователя.
+
+```sh
+nix profile install github:Floorp-Projects/Floorp-Nix#floorp
+nix profile list
+```
+
+Если имя в выводе `nix profile list` отличается от `floorp`, используйте указанное имя. Для обновления выполните `nix profile upgrade floorp`, для удаления — `nix profile remove floorp`.
+
+## NixOS и Home Manager
+
+Добавьте следующий вход на верхнем уровне вашего `flake.nix`. Добавьте `floorp` к аргументам `outputs`, сохранив остальные входы.
+
+```nix
+inputs.floorp.url = "github:Floorp-Projects/Floorp-Nix";
+```
+
+### NixOS
+
+Передайте `floorp` модулям, добавив `specialArgs.floorp = floorp;` к аргументам `nixpkgs.lib.nixosSystem`. Добавьте пакет в конфигурацию системы.
+
+```nix
+{ pkgs, floorp, ... }:
+{
+  environment.systemPackages = [
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}
+```
+
+### Отдельная установка Home Manager
+
+Добавьте `extraSpecialArgs.floorp = floorp;` к аргументам `home-manager.lib.homeManagerConfiguration`. Добавьте пакет в конфигурацию пользователя.
+
+```nix
+{ pkgs, floorp, ... }:
+{
+  home.packages = [
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}
+```
+
+Если вы уже используете `programs.floorp.enable`, вместо блока `home.packages` выше укажите в том же модуле следующую настройку.
+
+```nix
+programs.floorp.package = floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+```
+
+### Применение, обновление и удаление
+
+В каталоге с `flake.nix` выполните команду для вашей конфигурации. Замените `HOST` или `USER` именем конфигурации.
+
+```sh
+# NixOS
+sudo nixos-rebuild switch --flake .#HOST
+
+# Home Manager
+home-manager switch --flake .#USER
+```
+
+Для обновления выполните `nix flake update floorp` в том же каталоге, снова примените конфигурацию и перезапустите Floorp. Для удаления уберите пакет и ненужные входы и аргументы Floorp, затем примените конфигурацию ещё раз.
